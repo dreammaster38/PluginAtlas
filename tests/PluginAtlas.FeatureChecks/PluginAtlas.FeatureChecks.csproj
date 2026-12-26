@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>PluginAtlas</RootNamespace>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/PluginAtlas.App/Features/ScanLibrary/ScanLibrary.cs" Link="Features/ScanLibrary/ScanLibrary.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/ScanLibrary/InstalledModule.cs" Link="Features/ScanLibrary/InstalledModule.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/InspectPlugin/InspectPlugin.cs" Link="Features/InspectPlugin/InspectPlugin.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/AnalyzeFolders.cs" Link="Features/AnalyzeFolders/AnalyzeFolders.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/AnalysisCatalog.cs" Link="Features/AnalyzeFolders/AnalysisCatalog.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/InstrumentInventory.cs" Link="Features/AnalyzeFolders/InstrumentInventory.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/PluginTableRow.cs" Link="Features/AnalyzeFolders/PluginTableRow.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Localization/UiText.cs" Link="Localization/UiText.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/Settings/PreferencesStore.cs" Link="Features/Settings/PreferencesStore.cs" />
+    <EmbeddedResource Include="../../src/PluginAtlas.App/Localization/Strings*.resx" Link="Localization/%(Filename)%(Extension)" />
+    <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/ProductCatalog.cs" Link="Features/AnalyzeFolders/ProductCatalog.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/InstallationSize.cs" Link="Features/AnalyzeFolders/InstallationSize.cs" />
+  </ItemGroup>
+</Project>
+

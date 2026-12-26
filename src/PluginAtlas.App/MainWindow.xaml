@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="PluginAtlas.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:PluginAtlas"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:settings="using:PluginAtlas.Features.Settings"
+    Title="PluginAtlas"
+    mc:Ignorable="d">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="ShellRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TitleBar x:Name="AppTitleBar" Title="PluginAtlas">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="ms-appx:///Assets/PluginAtlas.png" />
+            </TitleBar.IconSource>
+        </TitleBar>
+
+        <NavigationView x:Name="Navigation" Grid.Row="1" PaneDisplayMode="LeftCompact"
+                        IsPaneOpen="False" IsBackButtonVisible="Collapsed" IsSettingsVisible="False"
+                        SelectionChanged="Navigation_SelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem x:Name="LibraryItem" Icon="Library" Content="{StaticResource Xaml.NavLibrary}" />
+            </NavigationView.MenuItems>
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem x:Name="SettingsItem" Icon="Setting" Content="{StaticResource Xaml.Settings}" />
+            </NavigationView.FooterMenuItems>
+            <Grid>
+                <Frame x:Name="RootFrame" />
+                <settings:SettingsView x:Name="SettingsPanel" Visibility="Collapsed" />
+            </Grid>
+        </NavigationView>
+    </Grid>
+</Window>
+
+

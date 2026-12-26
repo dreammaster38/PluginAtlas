@@ -1,0 +1,137 @@
+using System.Collections.ObjectModel;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using PluginAtlas.Features.AnalyzeFolders;
+using PluginAtlas.Localization;
+using Windows.Storage.Pickers;
+
+namespace PluginAtlas.Features.Settings;
+
+public sealed partial class SettingsView : UserControl
+{
+    private PreferencesStore? _store;
+    private Preferences _current = new();
+    private readonly ObservableCollection<string> _scanFolders = [];
+    private Window? _hostWindow;
+    private string? _startupLanguage;
+    private bool _updating;
+    internal IReadOnlyList<string> ScanFolders => _scanFolders;
+    internal event Action<Appearance>? AppearanceChanged;
+    internal event Action<IReadOnlyList<string>>? ScanFoldersChanged;
+
+    public SettingsView() => InitializeComponent();
+
+    internal void Initialize(PreferencesStore store, Preferences preferences, Window hostWindow)
+    {
+        _current = preferences;
+        _startupLanguage = preferences.Language;
+        _hostWindow = hostWindow;
+        foreach (var path in (preferences.ScanFolders ?? PreferencesStore.DefaultScanFolders())
+                     .Where(path => !string.IsNullOrWhiteSpace(path) && Path.IsPathFullyQualified(path))
+                     .Select(Path.TrimEndingDirectorySeparator)
+                     .Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            _scanFolders.Add(path);
+        }
+        ConfiguredFolders.ItemsSource = _scanFolders;
+        SetChoices();
+        _store = store;
+    }
+
+    private void SetChoices()
+    {
+        _updating = true;
+        LanguageChoice.SelectedIndex = PreferencesStore.Languages.ToList().IndexOf(_current.Language);
+        AppearanceChoice.SelectedIndex = (int)_current.Appearance;
+        _updating = false;
+    }
+
+    private void Choice_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_updating || _store is null || LanguageChoice.SelectedIndex < 0 || AppearanceChoice.SelectedIndex < 0)
+            return;
+
+        var choice = _current with
+        {
+            Language = PreferencesStore.Languages[LanguageChoice.SelectedIndex],
+            Appearance = (Appearance)AppearanceChoice.SelectedIndex
+        };
+        if (!TrySave(choice, SettingsMessage))
+        {
+            SetChoices();
+            return;
+        }
+        AppearanceChanged?.Invoke(choice.Appearance);
+        SettingsMessage.Text = choice.Language == _startupLanguage ? "" : UiText.Get("LanguageRestart");
+    }
+
+    private void AddFolder_Click(object sender, RoutedEventArgs e) => AddFolder(FolderPath.Text);
+
+    private void AddFolder(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            FolderMessage.Text = UiText.Get("EnterFolder");
+            return;
+        }
+
+        string normalized;
+        try { normalized = AnalyzeFoldersHandler.NormalizeRoot(path); }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or IOException)
+        {
+            FolderMessage.Text = UiText.Format("InvalidFolder", ex.Message);
+            return;
+        }
+
+        if (_scanFolders.Contains(normalized, StringComparer.OrdinalIgnoreCase))
+        {
+            FolderMessage.Text = UiText.Get("DuplicateFolder");
+            return;
+        }
+        if (!TrySave(_current with { ScanFolders = [.. _scanFolders, normalized] }, FolderMessage)) return;
+        _scanFolders.Add(normalized);
+        ScanFoldersChanged?.Invoke(_scanFolders);
+        FolderPath.Text = "";
+        FolderMessage.Text = UiText.Get("FolderAdded");
+    }
+
+    private async void Browse_Click(object sender, RoutedEventArgs e)
+    {
+        if (_hostWindow is null) return;
+        try
+        {
+            var picker = new FolderPicker();
+            picker.FileTypeFilter.Add("*");
+            WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(_hostWindow));
+            var folder = await picker.PickSingleFolderAsync();
+            if (folder is not null) AddFolder(folder.Path);
+        }
+        catch (Exception ex) { FolderMessage.Text = UiText.Format("BrowseFailed", ex.Message); }
+    }
+
+    private void RemoveFolder_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { DataContext: string path }) return;
+        var remaining = _scanFolders.Where(folder => !string.Equals(folder, path, StringComparison.OrdinalIgnoreCase)).ToArray();
+        if (!TrySave(_current with { ScanFolders = remaining }, FolderMessage)) return;
+        _scanFolders.Remove(path);
+        ScanFoldersChanged?.Invoke(_scanFolders);
+        FolderMessage.Text = UiText.Get("FolderRemoved");
+    }
+
+    private bool TrySave(Preferences choice, TextBlock message)
+    {
+        if (_store is null) return false;
+        try
+        {
+            _store.Save(choice);
+            _current = choice;
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            message.Text = UiText.Format("SettingsSaveFailed", ex.Message);
+            return false;
+        }
+    }
+}

@@ -1,0 +1,49 @@
+<UserControl x:Class="PluginAtlas.Features.Settings.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <TextBlock Text="{StaticResource Xaml.Settings}" Style="{ThemeResource TitleTextBlockStyle}" />
+            <ComboBox x:Name="LanguageChoice" Header="{StaticResource Xaml.Language}" MinWidth="224"
+                      SelectionChanged="Choice_Changed">
+                <ComboBoxItem Content="{StaticResource Xaml.SystemDefault}" />
+                <ComboBoxItem Content="Deutsch" />
+                <ComboBoxItem Content="English" />
+                <ComboBoxItem Content="Français" />
+                <ComboBoxItem Content="Español" />
+            </ComboBox>
+            <ComboBox x:Name="AppearanceChoice" Header="{StaticResource Xaml.Appearance}" MinWidth="224"
+                      SelectionChanged="Choice_Changed">
+                <ComboBoxItem Content="{StaticResource Xaml.SystemDefault}" />
+                <ComboBoxItem Content="{StaticResource Xaml.Light}" />
+                <ComboBoxItem Content="{StaticResource Xaml.Dark}" />
+            </ComboBox>
+            <TextBlock x:Name="SettingsMessage" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <TextBlock Text="{StaticResource Xaml.ScanFolders}" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="FolderPath" PlaceholderText="{StaticResource Xaml.FolderPlaceholder}"
+                         AutomationProperties.Name="{StaticResource Xaml.NewFolder}" />
+                <Button x:Name="BrowseButton" Grid.Column="1" Content="{StaticResource Xaml.Browse}" Click="Browse_Click" />
+                <Button x:Name="AddFolderButton" Grid.Column="2" Content="{StaticResource Xaml.Add}" Click="AddFolder_Click" />
+            </Grid>
+            <ItemsControl x:Name="ConfiguredFolders" AutomationProperties.Name="{StaticResource Xaml.ScanFolders}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnSpacing="8" Padding="0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" Content="{StaticResource Xaml.Remove}" Click="RemoveFolder_Click"
+                                    AutomationProperties.HelpText="{Binding}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock x:Name="FolderMessage" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Xaml.LibraryTitle" xml:space="preserve">
+    <value>Tu biblioteca de plugins</value>
+  </data>
+  <data name="Xaml.Guide" xml:space="preserve">
+    <value>Analiza las carpetas por separado o en conjunto. Los metadatos VST3 aparecen en la tabla.</value>
+  </data>
+  <data name="Xaml.FolderPlaceholder" xml:space="preserve">
+    <value>Introduce otra carpeta</value>
+  </data>
+  <data name="Xaml.NewFolder" xml:space="preserve">
+    <value>Nueva carpeta de análisis</value>
+  </data>
+  <data name="Xaml.Browse" xml:space="preserve">
+    <value>Examinar…</value>
+  </data>
+  <data name="Xaml.Add" xml:space="preserve">
+    <value>Añadir</value>
+  </data>
+  <data name="Xaml.AnalyzeAll" xml:space="preserve">
+    <value>Analizar todo</value>
+  </data>
+  <data name="Xaml.ScanFolders" xml:space="preserve">
+    <value>Carpetas de análisis</value>
+  </data>
+  <data name="Xaml.Analyze" xml:space="preserve">
+    <value>Analizar</value>
+  </data>
+  <data name="Xaml.Remove" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="Xaml.SearchPlaceholder" xml:space="preserve">
+    <value>Buscar por nombre, fabricante, tipo o ruta</value>
+  </data>
+  <data name="Xaml.Search" xml:space="preserve">
+    <value>Buscar plugins</value>
+  </data>
+  <data name="Xaml.FormatFilter" xml:space="preserve">
+    <value>Filtro de formato</value>
+  </data>
+  <data name="AllFormats" xml:space="preserve">
+    <value>Todos los formatos</value>
+  </data>
+  <data name="Xaml.Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Xaml.ResultsTable" xml:space="preserve">
+    <value>Tabla de resultados</value>
+  </data>
+  <data name="Xaml.Name" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Xaml.Vendor" xml:space="preserve">
+    <value>Fabricante</value>
+  </data>
+  <data name="Xaml.Version" xml:space="preserve">
+    <value>Versión</value>
+  </data>
+  <data name="Xaml.Type" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Xaml.Format" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="Xaml.FilePath" xml:space="preserve">
+    <value>Ruta del archivo</value>
+  </data>
+  <data name="Xaml.Status" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="Xaml.PluginResults" xml:space="preserve">
+    <value>Resultados de plugins</value>
+  </data>
+  <data name="Xaml.SelectEntry" xml:space="preserve">
+    <value>Selecciona una entrada.</value>
+  </data>
+  <data name="Xaml.Inspect" xml:space="preserve">
+    <value>Analizar VST3</value>
+  </data>
+  <data name="Xaml.EmptyDetails" xml:space="preserve">
+    <value>Configura las carpetas en Configuración e inicia un análisis.</value>
+  </data>
+  <data name="Xaml.Ready" xml:space="preserve">
+    <value>Listo para analizar las carpetas configuradas.</value>
+  </data>
+  <data name="Xaml.NoResults" xml:space="preserve">
+    <value>Aún no hay resultados.</value>
+  </data>
+  <data name="EnterFolder" xml:space="preserve">
+    <value>Introduce una carpeta.</value>
+  </data>
+  <data name="DuplicateFolder" xml:space="preserve">
+    <value>Esta carpeta ya está en la lista.</value>
+  </data>
+  <data name="FolderAdded" xml:space="preserve">
+    <value>Carpeta añadida.</value>
+  </data>
+  <data name="InvalidFolder" xml:space="preserve">
+    <value>Ruta de carpeta no válida: {0}</value>
+  </data>
+  <data name="BrowseFailed" xml:space="preserve">
+    <value>No se pudo seleccionar la carpeta: {0}</value>
+  </data>
+  <data name="FolderRemoved" xml:space="preserve">
+    <value>Carpeta quitada de la lista de análisis.</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>En espera…</value>
+  </data>
+  <data name="ErrorDetail" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="FolderSummary" xml:space="preserve">
+    <value>Instalaciones: {0} · Errores de plugins: {1} · Avisos: {2}</value>
+  </data>
+  <data name="MoreWarnings" xml:space="preserve">
+    <value>… y {0} avisos más.</value>
+  </data>
+  <data name="BatchProgress" xml:space="preserve">
+    <value>Carpetas completadas: {0}/{1} · {2}</value>
+  </data>
+  <data name="BatchDone" xml:space="preserve">
+    <value>Análisis completado. Carpetas: {0} · Errores de carpeta: {1}</value>
+  </data>
+  <data name="BatchCanceled" xml:space="preserve">
+    <value>Análisis cancelado. La tabla conserva los resultados de las carpetas completadas.</value>
+  </data>
+  <data name="FolderCanceled" xml:space="preserve">
+    <value>Análisis cancelado. Se conservan los resultados anteriores.</value>
+  </data>
+  <data name="AnalysisFailed" xml:space="preserve">
+    <value>Error de análisis: {0}</value>
+  </data>
+  <data name="ResultsSummary" xml:space="preserve">
+    <value>Productos: {0}/{1} · Instalaciones: {2} · Carpetas: {3}</value>
+  </data>
+  <data name="SourcesDetail" xml:space="preserve">
+    <value>Carpetas analizadas: {0}</value>
+  </data>
+  <data name="Inspecting" xml:space="preserve">
+    <value>Analizando el plugin…</value>
+  </data>
+  <data name="Reanalyzing" xml:space="preserve">
+    <value>Analizando de nuevo la instalación seleccionada…</value>
+  </data>
+  <data name="ReanalysisDone" xml:space="preserve">
+    <value>Instalación analizada de nuevo.</value>
+  </data>
+  <data name="PluginError" xml:space="preserve">
+    <value>Error de plugin: {0}</value>
+  </data>
+  <data name="PluginCanceled" xml:space="preserve">
+    <value>Análisis del plugin cancelado.</value>
+  </data>
+  <data name="AnalyzeFolderLabel" xml:space="preserve">
+    <value>Analizar carpeta: {0}</value>
+  </data>
+  <data name="RemoveFolderLabel" xml:space="preserve">
+    <value>Quitar carpeta de análisis: {0}</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Sin analizar</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Explorando carpeta…</value>
+  </data>
+  <data name="FolderError" xml:space="preserve">
+    <value>Error de carpeta</value>
+  </data>
+  <data name="Installations" xml:space="preserve">
+    <value>Instalaciones: {0}</value>
+  </data>
+  <data name="MissingFolder" xml:space="preserve">
+    <value>No se encontró la carpeta: {0}</value>
+  </data>
+  <data name="SkippedLink" xml:space="preserve">
+    <value>Enlace omitido: {0}</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="FormatDetected" xml:space="preserve">
+    <value>Formato detectado</value>
+  </data>
+  <data name="NoAudioClasses" xml:space="preserve">
+    <value>Sin clases de audio</value>
+  </data>
+  <data name="Analyzed" xml:space="preserve">
+    <value>Analizado</value>
+  </data>
+  <data name="AaxDetails" xml:space="preserve">
+    <value>Se detectó AAX. El análisis de metadatos está disponible para VST3.</value>
+  </data>
+  <data name="NoAudioDetails" xml:space="preserve">
+    <value>La fábrica no informa de ninguna clase de plugin de audio.</value>
+  </data>
+  <data name="Instrument" xml:space="preserve">
+    <value>Instrumento</value>
+  </data>
+  <data name="Effect" xml:space="preserve">
+    <value>Efecto</value>
+  </data>
+  <data name="UnknownType" xml:space="preserve">
+    <value>Tipo desconocido</value>
+  </data>
+  <data name="Vst3Only" xml:space="preserve">
+    <value>El análisis de metadatos solo admite VST3.</value>
+  </data>
+  <data name="MissingScanner" xml:space="preserve">
+    <value>Falta el escáner nativo. Ejecuta build-native.ps1 y vuelve a compilar la aplicación.</value>
+  </data>
+  <data name="ScannerStartFailed" xml:space="preserve">
+    <value>No se pudo iniciar el escáner.</value>
+  </data>
+  <data name="ScannerStopFailed" xml:space="preserve">
+    <value>El escáner no responde y no se pudo detener.</value>
+  </data>
+  <data name="ScanTimeout" xml:space="preserve">
+    <value>Se agotó el tiempo de análisis ({0:0.#} segundos). Se detuvo el escáner.</value>
+  </data>
+  <data name="ScannerNoResult" xml:space="preserve">
+    <value>El escáner terminó sin resultado (código de salida {0}).</value>
+  </data>
+  <data name="ResultTooLarge" xml:space="preserve">
+    <value>El resultado del escáner supera el tamaño máximo.</value>
+  </data>
+  <data name="UnknownProtocol" xml:space="preserve">
+    <value>Versión desconocida del protocolo del escáner.</value>
+  </data>
+  <data name="ScannerFailed" xml:space="preserve">
+    <value>Error del escáner (código de salida {0}).</value>
+  </data>
+  <data name="InvalidResponse" xml:space="preserve">
+    <value>Respuesta del escáner incompleta o incoherente.</value>
+  </data>
+  <data name="PluginAnalysisFailed" xml:space="preserve">
+    <value>Error al analizar el plugin: {0}</value>
+  </data>
+  <data name="PluginLoadFailed" xml:space="preserve">
+    <value>No se pudo cargar el módulo VST3. Detalles: {0}</value>
+  </data>
+  <data name="Xaml.NavLibrary" xml:space="preserve">
+    <value>Biblioteca</value>
+  </data>
+  <data name="Xaml.Settings" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="Xaml.Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Xaml.Appearance" xml:space="preserve">
+    <value>Apariencia</value>
+  </data>
+  <data name="Xaml.SystemDefault" xml:space="preserve">
+    <value>Usar la opción de Windows</value>
+  </data>
+  <data name="Xaml.Light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="Xaml.Dark" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>El nuevo idioma se aplicará la próxima vez que abras la aplicación.</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>No se pudo guardar la configuración. Detalles: {0}</value>
+  </data>
+  <data name="ColumnFilter" xml:space="preserve">
+    <value>Filtrar</value>
+  </data>
+  <data name="FilterColumn" xml:space="preserve">
+    <value>Filtrar por {0}</value>
+  </data>
+  <data name="SortColumn" xml:space="preserve">
+    <value>Ordenar por {0}</value>
+  </data>
+  <data name="SortAscending" xml:space="preserve">
+    <value>ascendente</value>
+  </data>
+  <data name="SortDescending" xml:space="preserve">
+    <value>descendente</value>
+  </data>
+  <data name="PossibleMatches" xml:space="preserve">
+    <value>Coincidencias posibles</value>
+  </data>
+  <data name="MatchExplanation" xml:space="preserve">
+    <value>Los nombres coinciden. Comprueba los archivos antes de vincularlos.</value>
+  </data>
+  <data name="ConfirmProductLink" xml:space="preserve">
+    <value>Confirmar coincidencia</value>
+  </data>
+  <data name="UnlinkProduct" xml:space="preserve">
+    <value>Desvincular AAX</value>
+  </data>
+  <data name="ProductLinked" xml:space="preserve">
+    <value>Coincidencia guardada.</value>
+  </data>
+  <data name="ProductUnlinked" xml:space="preserve">
+    <value>Vínculo eliminado.</value>
+  </data>
+  <data name="UnknownSize" xml:space="preserve">
+    <value>Tamaño desconocido</value>
+  </data>
+</root>

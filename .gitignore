@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.vs/
+.cache/
+*.user
+
+native/build/
+src/PluginAtlas.App/Native/
+

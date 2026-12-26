@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page x:Class="PluginAtlas.Features.AnalyzeFolders.AnalyzeFoldersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:feature="using:PluginAtlas.Features.AnalyzeFolders">
+    <Grid Padding="24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Spacing="4">
+            <TextBlock Text="{StaticResource Xaml.LibraryTitle}" Style="{ThemeResource TitleTextBlockStyle}" />
+            <TextBlock Text="{StaticResource Xaml.Guide}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+        <ContentControl x:Name="FolderEditor" Grid.Row="1" HorizontalContentAlignment="Stretch">
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="FolderChoice" ItemsSource="{Binding Folders}" HorizontalAlignment="Left"
+                          MaxDropDownHeight="320" MaxWidth="720" HorizontalContentAlignment="Stretch"
+                          PlaceholderText="{StaticResource Xaml.ScanFolders}"
+                          AutomationProperties.Name="{StaticResource Xaml.ScanFolders}"
+                          SelectionChanged="FolderChoice_Changed">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="feature:FolderEntry">
+                            <TextBlock Text="{Binding Path}" TextTrimming="CharacterEllipsis" MaxWidth="640"
+                                       ToolTipService.ToolTip="{Binding Path}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Button x:Name="AnalyzeFolderButton" Grid.Column="1" Content="{StaticResource Xaml.Analyze}"
+                        IsEnabled="False" Click="AnalyzeFolder_Click" />
+                <Button x:Name="AnalyzeAllButton" Grid.Column="2" Content="{StaticResource Xaml.AnalyzeAll}"
+                        Style="{ThemeResource AccentButtonStyle}" Click="AnalyzeAll_Click" />
+            </Grid>
+        </ContentControl>
+        <Grid Grid.Row="2" ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="150" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <TextBox x:Name="Search" PlaceholderText="{StaticResource Xaml.SearchPlaceholder}" TextChanged="Filter_Changed" AutomationProperties.Name="{StaticResource Xaml.Search}" />
+            <ComboBox x:Name="FormatFilter" Grid.Column="1" HorizontalAlignment="Stretch" SelectionChanged="Format_Changed" AutomationProperties.Name="{StaticResource Xaml.FormatFilter}">
+                <x:String>VST3</x:String><x:String>AAX</x:String>
+            </ComboBox>
+            <Button x:Name="CancelButton" Grid.Column="2" Content="{StaticResource Xaml.Cancel}" IsEnabled="False" Click="Cancel_Click" />
+        </Grid>
+        <Grid Grid.Row="3" ColumnSpacing="16">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="300" /></Grid.ColumnDefinitions>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled" AutomationProperties.Name="{StaticResource Xaml.ResultsTable}" HorizontalContentAlignment="Left">
+                <Grid Width="1522" HorizontalAlignment="Left">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <Grid x:Name="ColumnHeaders" Padding="12,8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200" /><ColumnDefinition Width="120" /><ColumnDefinition Width="150" /><ColumnDefinition Width="112" /><ColumnDefinition Width="116" /><ColumnDefinition Width="230" /><ColumnDefinition Width="320" /><ColumnDefinition Width="150" />
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+                    <ListView x:Name="ModuleList" Grid.Row="1" ItemsSource="{Binding VisibleRows}" SelectionChanged="Module_Selected" SelectionMode="Single" ScrollViewer.HorizontalScrollMode="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{StaticResource Xaml.PluginResults}">
+                        <ListView.ItemContainerStyle><Style TargetType="ListViewItem"><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Padding" Value="0" /></Style></ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="feature:PluginProductRow">
+                                <Grid Padding="12,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="200" /><ColumnDefinition Width="120" /><ColumnDefinition Width="150" /><ColumnDefinition Width="112" /><ColumnDefinition Width="116" /><ColumnDefinition Width="230" /><ColumnDefinition Width="320" /><ColumnDefinition Width="150" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Margin="0,0,10,0" Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{Binding Name}" />
+                                    <TextBlock Margin="0,0,10,0" Grid.Column="2" Text="{Binding Vendor}" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{Binding Vendor}" />
+                                    <TextBlock Margin="0,0,10,0" Grid.Column="3" Text="{Binding Version}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Margin="0,0,10,0" Grid.Column="4" Text="{Binding Kind}" TextTrimming="CharacterEllipsis" />
+                                    <ItemsControl Grid.Column="1" ItemsSource="{Binding Formats}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="4" /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Padding="5,2" CornerRadius="4"
+                                                        Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                                                        BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
+                                                    <TextBlock Text="{Binding}" FontSize="11" FontWeight="SemiBold" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Margin="0,0,10,0" Grid.Column="5" Text="{Binding SourceFolders}" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{Binding SourceFolders}" />
+                                    <TextBlock Margin="0,0,10,0" Grid.Column="6" Text="{Binding ModulePath}" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{Binding ModulePath}" />
+                                    <TextBlock Margin="0,0,10,0" Grid.Column="7" Text="{Binding Status}" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{Binding Details}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </ScrollViewer>
+            <Border Grid.Column="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                <Grid RowSpacing="12">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock x:Name="DetailName" Text="{StaticResource Xaml.SelectEntry}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                    <ScrollViewer Grid.Row="1">
+                        <StackPanel Spacing="18">
+                            <Border x:Name="ProductPreview" Visibility="Collapsed"
+                                    MinHeight="64" MaxHeight="160" Padding="8" CornerRadius="6"
+                                    Background="{ThemeResource ControlFillColorDefaultBrush}" />
+                            <StackPanel x:Name="ProductDetails" Spacing="18" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+        <StackPanel Grid.Row="4" Spacing="6">
+            <ProgressBar x:Name="ScanProgress" IsIndeterminate="True" Visibility="Collapsed" />
+            <TextBlock x:Name="Status" Text="{StaticResource Xaml.Ready}" TextWrapping="Wrap" />
+            <TextBlock x:Name="Summary" Text="{StaticResource Xaml.NoResults}" />
+            <TextBlock x:Name="Warnings" TextWrapping="Wrap" MaxHeight="54" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+    </Grid>
+</Page>
+
+
+

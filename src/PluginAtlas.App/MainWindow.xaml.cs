@@ -1,0 +1,74 @@
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using PluginAtlas.Features.Settings;
+using PluginAtlas.Features.AnalyzeFolders;
+
+// To learn more about WinUI, the WinUI project structure,
+// and more about our project templates, see: http://aka.ms/winui-project-info.
+
+namespace PluginAtlas;
+
+/// <summary>
+/// The application window. This hosts a Frame that displays pages. Add your
+/// UI and logic to Features/AnalyzeFolders/AnalyzeFoldersPage.xaml instead of here so you
+/// can use Page features such as navigation events and the Loaded lifecycle.
+/// </summary>
+public sealed partial class MainWindow : Window
+{
+    internal MainWindow(PreferencesStore settings, Preferences preferences)
+    {
+        InitializeComponent();
+
+        ExtendsContentIntoTitleBar = true;
+        SetTitleBar(AppTitleBar);
+
+        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "PluginAtlas.ico"));
+
+        SettingsPanel.Initialize(settings, preferences, this);
+        ShellRoot.ActualThemeChanged += (_, _) => UpdateCaptionColors();
+        SettingsPanel.AppearanceChanged += ApplyAppearance;
+        ApplyAppearance(preferences.Appearance);
+        Navigation.SelectedItem = LibraryItem;
+
+        // Navigate the root frame to the main page on startup.
+        RootFrame.Navigate(typeof(AnalyzeFoldersPage));
+        var library = (AnalyzeFoldersPage)RootFrame.Content;
+        library.UpdateScanFolders(SettingsPanel.ScanFolders);
+        SettingsPanel.ScanFoldersChanged += library.UpdateScanFolders;
+        var display = Microsoft.UI.Windowing.DisplayArea.GetFromWindowId(AppWindow.Id, Microsoft.UI.Windowing.DisplayAreaFallback.Primary);
+        AppWindow.Resize(new Windows.Graphics.SizeInt32(Math.Min(1600, display.WorkArea.Width - 48), Math.Min(1100, display.WorkArea.Height - 48)));
+    }
+
+    private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
+    {
+        var showSettings = ReferenceEquals(args.SelectedItem, SettingsItem);
+        SettingsPanel.Visibility = showSettings ? Visibility.Visible : Visibility.Collapsed;
+        RootFrame.Visibility = showSettings ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void ApplyAppearance(Appearance appearance)
+    {
+        ShellRoot.RequestedTheme = appearance switch
+        {
+            Appearance.Light => ElementTheme.Light,
+            Appearance.Dark => ElementTheme.Dark,
+            _ => ElementTheme.Default
+        };
+        UpdateCaptionColors();
+    }
+
+    private void UpdateCaptionColors()
+    {
+        var titleBar = AppWindow.TitleBar;
+        // Leave system caption colors in place for Windows and contrast themes.
+        var useSystem = ShellRoot.RequestedTheme == ElementTheme.Default ||
+            new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast;
+        Windows.UI.Color? foreground = useSystem ? null :
+            ShellRoot.ActualTheme == ElementTheme.Dark ? Microsoft.UI.Colors.White : Microsoft.UI.Colors.Black;
+        titleBar.ButtonForegroundColor = foreground;
+        titleBar.ButtonHoverForegroundColor = foreground;
+        titleBar.ButtonPressedForegroundColor = foreground;
+    }
+}
+
+

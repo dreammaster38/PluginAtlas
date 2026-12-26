@@ -1,0 +1,107 @@
+using PluginAtlas.Features.Settings;
+using System.Globalization;
+using PluginAtlas.Localization;
+using System.Diagnostics;
+using PluginAtlas.Features.InspectPlugin;
+using PluginAtlas.Features.ScanLibrary;
+
+foreach (var (culture, title, action) in new[]
+{
+    ("de-AT", "Deine Plugin-Bibliothek", "Alle analysieren"),
+    ("en-GB", "Your plug-in library", "Analyze all"),
+    ("fr-CA", "Votre bibliothèque de plug-ins", "Tout analyser"),
+    ("es-MX", "Tu biblioteca de plugins", "Analizar todo"),
+    ("it-IT", "Your plug-in library", "Analyze all")
+})
+{
+    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+    if (UiText.Get("Xaml.LibraryTitle") != title || UiText.Get("Xaml.AnalyzeAll") != action)
+        throw new Exception($"Unexpected localization for {culture}");
+    Console.WriteLine($"PASS: localization for {culture}");
+}
+CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
+
+var settingsPath = Path.Combine(Path.GetTempPath(), $"PluginAtlas-check-{Guid.NewGuid():N}.json");
+var settings = new PreferencesStore(settingsPath);
+try
+{
+    if (settings.Load() != new Preferences()) throw new Exception("Invalid default settings");
+    settings.Save(new Preferences("es", Appearance.Dark));
+    if (new PreferencesStore(settingsPath).Load() != new Preferences("es", Appearance.Dark))
+        throw new Exception("Language and appearance did not survive reloading");
+    File.WriteAllText(settingsPath, """{"Language":"unknown","Appearance":99}""");
+    if (settings.Load() != new Preferences()) throw new Exception("Invalid settings were not normalized");
+    var folder = Path.GetTempPath();
+    settings.Save(new Preferences("es", Appearance.Dark, new[] { folder }));
+    var restored = new PreferencesStore(settingsPath).Load();
+    if (restored.Language != "es" || restored.Appearance != Appearance.Dark ||
+        restored.ScanFolders is not { Length: 1 } || restored.ScanFolders[0] != folder)
+        throw new Exception("Folder settings did not survive reloading");
+    settings.Save(restored with { ScanFolders = [] });
+    if (settings.Load().ScanFolders is not { Length: 0 })
+        throw new Exception("Explicitly empty folder settings must survive reloading");
+    Console.WriteLine("PASS: settings defaults, persistence and recovery");
+}
+finally { File.Delete(settingsPath); }
+
+if (args.Length != 1) throw new ArgumentException("Supply the native Release build directory.");
+var native = Path.GetFullPath(args[0]);
+var scanner = Path.Combine(native, "PluginAtlas.Scanner.Native.exe");
+var fixture = Path.Combine(native, "MetadataFixture.vst3");
+var hang = Path.Combine(native, "HangFixture.vst3");
+var crash = Path.Combine(native, "CrashFixture.vst3");
+var root = Path.Combine(Path.GetTempPath(), "PluginAtlasChecks", Guid.NewGuid().ToString("N"));
+Directory.CreateDirectory(root);
+try
+{
+    void Check(bool success, string name)
+    {
+        if (!success) throw new Exception("FAIL: " + name);
+        Console.WriteLine("PASS: " + name);
+    }
+    var bundle = Path.Combine(root, "Test ä 插件.vst3");
+    var binaryFolder = Path.Combine(bundle, "Contents", "x86_64-win");
+    Directory.CreateDirectory(binaryFolder);
+    File.Copy(fixture, Path.Combine(binaryFolder, Path.GetFileName(bundle)));
+    File.WriteAllText(Path.Combine(binaryFolder, "Nested.vst3"), "not a plugin");
+    var invalid = Path.Combine(root, "Invalid.VST3");
+    File.WriteAllText(invalid, "not a plugin");
+    Directory.CreateDirectory(Path.Combine(root, "Synth.aaxplugin"));
+    File.WriteAllText(Path.Combine(root, "unrelated.dll"), "not a plugin");
+    var inventory = new ScanLibraryHandler().Handle(new(root));
+    Check(inventory.Modules.Count == 3 && inventory.Modules.Count(m => m.Format == "VST3") == 2,
+        "bundle boundaries, upper-case extension, AAX discovery and DLL exclusion");
+    try { new ScanLibraryHandler().Handle(new(Path.Combine(root, "missing"))); throw new Exception("Missing directory accepted"); }
+    catch (DirectoryNotFoundException) { Console.WriteLine("PASS: missing scan directory"); }
+    await MultiFolderChecks.RunAsync(scanner, fixture, crash, hang);
+    var inspector = new InspectPluginHandler(scanner);
+    var result = await inspector.HandleAsync(new(fixture));
+    Check(result.Error is null && result.Plugins.Count == 2, "real SDK factory inspection, multiple classes, controllers excluded");
+    Check(result.Plugins.Any(p => p.Name == "Test \"EQ\"" && p.Version == "1.2.3" && p.Vendor == "Plugin Atlas Test" && p.Kind == "Effekt"),
+        "JSON escaping, vendor, version and effect classification");
+    Check(result.Plugins.Any(p => p.Name == "Test Synth Ä" && p.Kind == "Instrument" && p.ClassId.Length == 32),
+        "Unicode metadata, instrument category and class ID");
+    var unicode = await inspector.HandleAsync(new(bundle));
+    Check(unicode.Error is null && unicode.Plugins.Count == 2, "Unicode bundle path including non-ANSI characters");
+    Check((await inspector.HandleAsync(new(invalid))).Error is not null, "invalid VST3 produces an error");
+    Check((await inspector.HandleAsync(new(crash))).Error is not null, "abrupt child exit does not crash the caller");
+    var elapsed = Stopwatch.StartNew();
+    var timedOut = await new InspectPluginHandler(scanner, TimeSpan.FromSeconds(1)).HandleAsync(new(hang));
+    Check(timedOut.Error?.Contains("Zeitlimit") == true && elapsed.Elapsed < TimeSpan.FromSeconds(6), "hung factory times out");
+    using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(500));
+    try { await inspector.HandleAsync(new(hang), cancellation.Token); throw new Exception("Cancellation ignored"); }
+    catch (OperationCanceledException) { Console.WriteLine("PASS: caller cancellation"); }
+    var running = Process.GetProcessesByName("PluginAtlas.Scanner.Native");
+    Check(running.Length == 0, "no child scanner left after timeout/cancellation");
+    foreach (var process in running) process.Dispose();
+    Check((await new InspectPluginHandler(Path.Combine(root, "missing.exe")).HandleAsync(new(fixture))).Error is not null, "missing scanner reported");
+    Check((await inspector.HandleAsync(new(Path.Combine(root, "Synth.aaxplugin")))).Error is not null, "unsupported format reported");
+}
+finally
+{
+    // Only this test's newly-created, uniquely named fixture folder is removed.
+    var expectedParent = Path.GetFullPath(Path.Combine(Path.GetTempPath(), "PluginAtlasChecks"));
+    if (Path.GetDirectoryName(Path.GetFullPath(root)) != expectedParent) throw new Exception("Unexpected fixture directory");
+    Directory.Delete(root, recursive: true);
+}
+

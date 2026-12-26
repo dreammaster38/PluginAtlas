@@ -1,0 +1,21 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/PluginAtlas.App/PluginAtlas.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PluginAtlas.FeatureChecks/PluginAtlas.FeatureChecks.csproj" />
+  </Folder>
+  <Folder Name="/native/">
+    <File Path="native/CMakeLists.txt" />
+    <File Path="native/Features/InspectPlugin/main.cpp" />
+    <File Path="native/tests/MetadataFixture.cpp" />
+    <File Path="native/tests/FailureFixture.cpp" />
+    <File Path="build-native.ps1" />
+  </Folder>
+</Solution>
+
+
+

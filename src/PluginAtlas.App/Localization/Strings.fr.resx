@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Xaml.LibraryTitle" xml:space="preserve">
+    <value>Votre bibliothèque de plug-ins</value>
+  </data>
+  <data name="Xaml.Guide" xml:space="preserve">
+    <value>Analysez les dossiers séparément ou ensemble. Les métadonnées VST3 s’affichent dans le tableau.</value>
+  </data>
+  <data name="Xaml.FolderPlaceholder" xml:space="preserve">
+    <value>Saisir un autre dossier</value>
+  </data>
+  <data name="Xaml.NewFolder" xml:space="preserve">
+    <value>Nouveau dossier à analyser</value>
+  </data>
+  <data name="Xaml.Browse" xml:space="preserve">
+    <value>Parcourir…</value>
+  </data>
+  <data name="Xaml.Add" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="Xaml.AnalyzeAll" xml:space="preserve">
+    <value>Tout analyser</value>
+  </data>
+  <data name="Xaml.ScanFolders" xml:space="preserve">
+    <value>Dossiers à analyser</value>
+  </data>
+  <data name="Xaml.Analyze" xml:space="preserve">
+    <value>Analyser</value>
+  </data>
+  <data name="Xaml.Remove" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="Xaml.SearchPlaceholder" xml:space="preserve">
+    <value>Rechercher par nom, éditeur, type ou chemin</value>
+  </data>
+  <data name="Xaml.Search" xml:space="preserve">
+    <value>Recherche de plug-ins</value>
+  </data>
+  <data name="Xaml.FormatFilter" xml:space="preserve">
+    <value>Filtre de format</value>
+  </data>
+  <data name="AllFormats" xml:space="preserve">
+    <value>Tous les formats</value>
+  </data>
+  <data name="Xaml.Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Xaml.ResultsTable" xml:space="preserve">
+    <value>Tableau des résultats</value>
+  </data>
+  <data name="Xaml.Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Xaml.Vendor" xml:space="preserve">
+    <value>Éditeur</value>
+  </data>
+  <data name="Xaml.Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Xaml.Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Xaml.Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Xaml.FilePath" xml:space="preserve">
+    <value>Chemin du fichier</value>
+  </data>
+  <data name="Xaml.Status" xml:space="preserve">
+    <value>État</value>
+  </data>
+  <data name="Xaml.PluginResults" xml:space="preserve">
+    <value>Résultats des plug-ins</value>
+  </data>
+  <data name="Xaml.SelectEntry" xml:space="preserve">
+    <value>Sélectionnez une entrée.</value>
+  </data>
+  <data name="Xaml.Inspect" xml:space="preserve">
+    <value>Analyser le VST3</value>
+  </data>
+  <data name="Xaml.EmptyDetails" xml:space="preserve">
+    <value>Configurez les dossiers dans les paramètres, puis lancez une analyse.</value>
+  </data>
+  <data name="Xaml.Ready" xml:space="preserve">
+    <value>Les dossiers configurés sont prêts à être analysés.</value>
+  </data>
+  <data name="Xaml.NoResults" xml:space="preserve">
+    <value>Aucun résultat pour le moment.</value>
+  </data>
+  <data name="EnterFolder" xml:space="preserve">
+    <value>Saisissez un dossier.</value>
+  </data>
+  <data name="DuplicateFolder" xml:space="preserve">
+    <value>Ce dossier est déjà dans la liste.</value>
+  </data>
+  <data name="FolderAdded" xml:space="preserve">
+    <value>Dossier ajouté.</value>
+  </data>
+  <data name="InvalidFolder" xml:space="preserve">
+    <value>Chemin de dossier non valide : {0}</value>
+  </data>
+  <data name="BrowseFailed" xml:space="preserve">
+    <value>Impossible de sélectionner un dossier : {0}</value>
+  </data>
+  <data name="FolderRemoved" xml:space="preserve">
+    <value>Dossier retiré de la liste d’analyse.</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>En attente…</value>
+  </data>
+  <data name="ErrorDetail" xml:space="preserve">
+    <value>Erreur : {0}</value>
+  </data>
+  <data name="FolderSummary" xml:space="preserve">
+    <value>Installations : {0} · Erreurs de plug-ins : {1} · Remarques : {2}</value>
+  </data>
+  <data name="MoreWarnings" xml:space="preserve">
+    <value>… et {0} autres remarques.</value>
+  </data>
+  <data name="BatchProgress" xml:space="preserve">
+    <value>Dossiers terminés : {0}/{1} · {2}</value>
+  </data>
+  <data name="BatchDone" xml:space="preserve">
+    <value>Analyse terminée. Dossiers : {0} · Erreurs de dossier : {1}</value>
+  </data>
+  <data name="BatchCanceled" xml:space="preserve">
+    <value>Analyse annulée. Les résultats des dossiers terminés restent dans le tableau.</value>
+  </data>
+  <data name="FolderCanceled" xml:space="preserve">
+    <value>Analyse annulée. Les résultats précédents sont conservés.</value>
+  </data>
+  <data name="AnalysisFailed" xml:space="preserve">
+    <value>Échec de l’analyse : {0}</value>
+  </data>
+  <data name="ResultsSummary" xml:space="preserve">
+    <value>Produits : {0}/{1} · Installations : {2} · Dossiers : {3}</value>
+  </data>
+  <data name="SourcesDetail" xml:space="preserve">
+    <value>Dossiers analysés : {0}</value>
+  </data>
+  <data name="Inspecting" xml:space="preserve">
+    <value>Analyse du plug-in…</value>
+  </data>
+  <data name="Reanalyzing" xml:space="preserve">
+    <value>Nouvelle analyse de l’installation sélectionnée…</value>
+  </data>
+  <data name="ReanalysisDone" xml:space="preserve">
+    <value>Nouvelle analyse de l’installation terminée.</value>
+  </data>
+  <data name="PluginError" xml:space="preserve">
+    <value>Erreur de plug-in : {0}</value>
+  </data>
+  <data name="PluginCanceled" xml:space="preserve">
+    <value>Analyse du plug-in annulée.</value>
+  </data>
+  <data name="AnalyzeFolderLabel" xml:space="preserve">
+    <value>Analyser le dossier : {0}</value>
+  </data>
+  <data name="RemoveFolderLabel" xml:space="preserve">
+    <value>Retirer le dossier : {0}</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Analyse en attente</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Recherche dans le dossier…</value>
+  </data>
+  <data name="FolderError" xml:space="preserve">
+    <value>Erreur de dossier</value>
+  </data>
+  <data name="Installations" xml:space="preserve">
+    <value>Installations : {0}</value>
+  </data>
+  <data name="MissingFolder" xml:space="preserve">
+    <value>Dossier introuvable : {0}</value>
+  </data>
+  <data name="SkippedLink" xml:space="preserve">
+    <value>Lien ignoré : {0}</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Erreur</value>
+  </data>
+  <data name="FormatDetected" xml:space="preserve">
+    <value>Format détecté</value>
+  </data>
+  <data name="NoAudioClasses" xml:space="preserve">
+    <value>Aucune classe audio</value>
+  </data>
+  <data name="Analyzed" xml:space="preserve">
+    <value>Analysé</value>
+  </data>
+  <data name="AaxDetails" xml:space="preserve">
+    <value>AAX détecté. L’analyse des métadonnées est disponible pour VST3.</value>
+  </data>
+  <data name="NoAudioDetails" xml:space="preserve">
+    <value>La fabrique ne signale aucune classe de plug-in audio.</value>
+  </data>
+  <data name="Instrument" xml:space="preserve">
+    <value>Instrument</value>
+  </data>
+  <data name="Effect" xml:space="preserve">
+    <value>Effet</value>
+  </data>
+  <data name="UnknownType" xml:space="preserve">
+    <value>Type inconnu</value>
+  </data>
+  <data name="Vst3Only" xml:space="preserve">
+    <value>L’analyse des métadonnées prend uniquement en charge VST3.</value>
+  </data>
+  <data name="MissingScanner" xml:space="preserve">
+    <value>Le scanner natif est absent. Exécutez build-native.ps1 puis recompilez l’application.</value>
+  </data>
+  <data name="ScannerStartFailed" xml:space="preserve">
+    <value>Impossible de démarrer le scanner.</value>
+  </data>
+  <data name="ScannerStopFailed" xml:space="preserve">
+    <value>Le scanner ne répond pas et n’a pas pu être arrêté.</value>
+  </data>
+  <data name="ScanTimeout" xml:space="preserve">
+    <value>Délai d’analyse dépassé ({0:0.#} secondes). Le scanner a été arrêté.</value>
+  </data>
+  <data name="ScannerNoResult" xml:space="preserve">
+    <value>Le scanner s’est arrêté sans résultat (code de sortie {0}).</value>
+  </data>
+  <data name="ResultTooLarge" xml:space="preserve">
+    <value>Le résultat du scanner dépasse la taille maximale.</value>
+  </data>
+  <data name="UnknownProtocol" xml:space="preserve">
+    <value>Version inconnue du protocole du scanner.</value>
+  </data>
+  <data name="ScannerFailed" xml:space="preserve">
+    <value>Échec du scanner (code de sortie {0}).</value>
+  </data>
+  <data name="InvalidResponse" xml:space="preserve">
+    <value>Réponse du scanner incomplète ou incohérente.</value>
+  </data>
+  <data name="PluginAnalysisFailed" xml:space="preserve">
+    <value>Échec de l’analyse du plug-in : {0}</value>
+  </data>
+  <data name="PluginLoadFailed" xml:space="preserve">
+    <value>Impossible de charger le module VST3. Détails : {0}</value>
+  </data>
+  <data name="Xaml.NavLibrary" xml:space="preserve">
+    <value>Bibliothèque</value>
+  </data>
+  <data name="Xaml.Settings" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="Xaml.Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Xaml.Appearance" xml:space="preserve">
+    <value>Apparence</value>
+  </data>
+  <data name="Xaml.SystemDefault" xml:space="preserve">
+    <value>Suivre Windows</value>
+  </data>
+  <data name="Xaml.Light" xml:space="preserve">
+    <value>Clair</value>
+  </data>
+  <data name="Xaml.Dark" xml:space="preserve">
+    <value>Sombre</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>La nouvelle langue sera utilisée à la prochaine ouverture de l’application.</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>Impossible d’enregistrer les paramètres. Détails : {0}</value>
+  </data>
+  <data name="ColumnFilter" xml:space="preserve">
+    <value>Filtrer</value>
+  </data>
+  <data name="FilterColumn" xml:space="preserve">
+    <value>Filtrer par {0}</value>
+  </data>
+  <data name="SortColumn" xml:space="preserve">
+    <value>Trier par {0}</value>
+  </data>
+  <data name="SortAscending" xml:space="preserve">
+    <value>croissant</value>
+  </data>
+  <data name="SortDescending" xml:space="preserve">
+    <value>décroissant</value>
+  </data>
+  <data name="PossibleMatches" xml:space="preserve">
+    <value>Correspondances possibles</value>
+  </data>
+  <data name="MatchExplanation" xml:space="preserve">
+    <value>Les noms correspondent. Vérifiez les fichiers avant de les associer.</value>
+  </data>
+  <data name="ConfirmProductLink" xml:space="preserve">
+    <value>Confirmer l’association</value>
+  </data>
+  <data name="UnlinkProduct" xml:space="preserve">
+    <value>Dissocier AAX</value>
+  </data>
+  <data name="ProductLinked" xml:space="preserve">
+    <value>Association enregistrée.</value>
+  </data>
+  <data name="ProductUnlinked" xml:space="preserve">
+    <value>Association supprimée.</value>
+  </data>
+  <data name="UnknownSize" xml:space="preserve">
+    <value>Taille inconnue</value>
+  </data>
+</root>

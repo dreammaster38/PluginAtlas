@@ -1,0 +1,134 @@
+using System.Globalization;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Controls;
+using PluginAtlas.Localization;
+
+namespace PluginAtlas.Features.AnalyzeFolders;
+
+public sealed partial class AnalyzeFoldersPage
+{
+    private static readonly (string Key, Symbol Icon, Func<PluginProductRow, string> Value)[] TableColumns =
+    [
+        ("Name", Symbol.Tag, row => row.Name),
+ 
+        ("Vendor", Symbol.Contact, row => row.Vendor),
+        ("Version", Symbol.Calendar, row => row.Version),
+        ("Type", Symbol.Audio, row => row.Kind),
+        ("Format", Symbol.Document, row => row.Format),
+        ("ScanFolders", Symbol.Folder, row => row.SourceFolders),
+        ("FilePath", Symbol.Link, row => row.ModulePath),
+        ("Status", Symbol.Flag, row => row.Status)
+    ];
+
+    private readonly List<(Button Header, TextBlock Arrow, TextBox Filter, string Label)> _columnControls = [];
+    private int _sortColumn;
+    private bool _sortDescending;
+
+    private void InitializeTableColumns()
+    {
+        for (var index = 0; index < TableColumns.Length; index++)
+        {
+            var column = index;
+            var (key, symbol, _) = TableColumns[column];
+            var label = UiText.Get("Xaml." + key);
+            var header = new Button
+            {
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                Padding = new Thickness(6, 4, 6, 4)
+            };
+            var icon = new Viewbox
+            {
+                Width = 14,
+                Height = 14,
+                VerticalAlignment = VerticalAlignment.Center,
+                Child = new SymbolIcon(symbol)
+            };
+            var title = new TextBlock
+            {
+                Text = label,
+                FontSize = 13,
+                VerticalAlignment = VerticalAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis
+            };
+            var arrow = new TextBlock { FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
+            var headerContent = new Grid { ColumnSpacing = 4 };
+            headerContent.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            headerContent.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            headerContent.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            Grid.SetColumn(title, 1);
+            Grid.SetColumn(arrow, 2);
+            headerContent.Children.Add(icon);
+            headerContent.Children.Add(title);
+            headerContent.Children.Add(arrow);
+            header.Content = headerContent;
+            header.Click += (_, _) => SortBy(column);
+            AutomationProperties.SetAutomationId(header, "Sort" + key);
+            ToolTipService.SetToolTip(header, UiText.Format("SortColumn", label));
+
+            var filter = new TextBox
+            {
+                MinWidth = 0,
+                Padding = new Thickness(6, 4, 6, 4),
+                PlaceholderText = UiText.Get("ColumnFilter")
+            };
+            var filterLabel = UiText.Format("FilterColumn", label);
+            AutomationProperties.SetName(filter, filterLabel);
+            AutomationProperties.SetAutomationId(filter, "Filter" + key);
+            ToolTipService.SetToolTip(filter, filterLabel);
+            filter.TextChanged += Filter_Changed;
+
+            var controls = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 6, 0) };
+            controls.Children.Add(header);
+            controls.Children.Add(filter);
+            Grid.SetColumn(controls, column);
+            ColumnHeaders.Children.Add(controls);
+            _columnControls.Add((header, arrow, filter, label));
+        }
+        UpdateSortHeaders();
+    }
+
+    private void SortBy(int column)
+    {
+        _sortDescending = _sortColumn == column && !_sortDescending;
+        _sortColumn = column;
+        UpdateSortHeaders();
+        ApplyFilter();
+    }
+
+    private void UpdateSortHeaders()
+    {
+        for (var index = 0; index < _columnControls.Count; index++)
+        {
+            var (header, arrow, _, label) = _columnControls[index];
+            var active = index == _sortColumn;
+            arrow.Text = _sortDescending ? "↓" : "↑";
+            arrow.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
+            var name = UiText.Format("SortColumn", label);
+            var direction = _sortDescending ? "SortDescending" : "SortAscending";
+            AutomationProperties.SetName(header, active ? $"{name} ({UiText.Get(direction)})" : name);
+        }
+    }
+
+    private IEnumerable<PluginProductRow> QueryRows()
+    {
+        var query = Search.Text.Trim();
+        var format = FormatFilter.SelectedIndex > 0 ? FormatFilter.SelectedItem as string : null;
+        var filters = _columnControls.Select((control, index) =>
+                (Value: TableColumns[index].Value, Query: control.Filter.Text.Trim()))
+            .Where(filter => filter.Query.Length > 0).ToArray();
+
+        var matching = _rows.Where(row =>
+            (format is null || row.Formats.Contains(format))
+            && (query.Length == 0 || TableColumns.Any(column => Matches(column.Value(row), query)))
+            && filters.All(filter => Matches(filter.Value(row), filter.Query)));
+        var key = TableColumns[_sortColumn].Value;
+        var comparer = CultureInfo.CurrentUICulture.CompareInfo.GetStringComparer(
+            CompareOptions.IgnoreCase | CompareOptions.NumericOrdering);
+        return _sortDescending ? matching.OrderByDescending(key, comparer) : matching.OrderBy(key, comparer);
+    }
+
+    private static bool Matches(string value, string query) =>
+        value.Contains(query, StringComparison.OrdinalIgnoreCase);
+}
