@@ -1,3 +1,11 @@
+# Copyright (c) 2026 Thomas Guenther
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# See the "License" section in README.md for details.
+
 cmake_minimum_required(VERSION 3.25)
 project(PluginAtlasNative LANGUAGES CXX)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")

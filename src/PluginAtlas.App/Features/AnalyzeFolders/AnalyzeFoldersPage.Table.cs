@@ -1,3 +1,11 @@
+// Copyright (c) 2026 Thomas Guenther
+//
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// See the "License" section in README.md for details.
+
 using System.Globalization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
@@ -11,11 +19,10 @@ public sealed partial class AnalyzeFoldersPage
     private static readonly (string Key, Symbol Icon, Func<PluginProductRow, string> Value)[] TableColumns =
     [
         ("Name", Symbol.Tag, row => row.Name),
- 
+        ("Format", Symbol.Document, row => row.Format),
         ("Vendor", Symbol.Contact, row => row.Vendor),
         ("Version", Symbol.Calendar, row => row.Version),
         ("Type", Symbol.Audio, row => row.Kind),
-        ("Format", Symbol.Document, row => row.Format),
         ("ScanFolders", Symbol.Folder, row => row.SourceFolders),
         ("FilePath", Symbol.Link, row => row.ModulePath),
         ("Status", Symbol.Flag, row => row.Status)

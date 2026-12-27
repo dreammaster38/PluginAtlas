@@ -1,3 +1,11 @@
+# Copyright (c) 2026 Thomas Guenther
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# See the "License" section in README.md for details.
+
 param(
     [string]$SdkRoot = (Join-Path $PSScriptRoot '.cache\vst3sdk'),
     [ValidateSet('Debug', 'Release')][string]$Configuration = 'Release',

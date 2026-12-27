@@ -309,4 +309,16 @@
   <data name="UnknownSize" xml:space="preserve">
     <value>Tamaño desconocido</value>
   </data>
+  <data name="Xaml.License" xml:space="preserve">
+    <value>Licencia</value>
+  </data>
+  <data name="Xaml.ThirdPartyLicenses" xml:space="preserve">
+    <value>Licencias de terceros</value>
+  </data>
+  <data name="Xaml.SourceCode" xml:space="preserve">
+    <value>Código fuente en GitHub</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
 </root>

@@ -1,3 +1,11 @@
+// Copyright (c) 2026 Thomas Guenther
+//
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// See the "License" section in README.md for details.
+
 using System.Collections.ObjectModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -15,6 +23,7 @@ public sealed partial class SettingsView : UserControl
     private Window? _hostWindow;
     private string? _startupLanguage;
     private bool _updating;
+    private bool _licenseOpen;
     internal IReadOnlyList<string> ScanFolders => _scanFolders;
     internal event Action<Appearance>? AppearanceChanged;
     internal event Action<IReadOnlyList<string>>? ScanFoldersChanged;
@@ -117,6 +126,31 @@ public sealed partial class SettingsView : UserControl
         _scanFolders.Remove(path);
         ScanFoldersChanged?.Invoke(_scanFolders);
         FolderMessage.Text = UiText.Get("FolderRemoved");
+    }
+
+    private async void License_Click(object sender, RoutedEventArgs e)
+    {
+        if (_licenseOpen || sender is not HyperlinkButton { Tag: string fileName } button) return;
+        _licenseOpen = true;
+        try
+        {
+            using var reader = new StreamReader(typeof(SettingsView).Assembly.GetManifestResourceStream(fileName)!);
+            var dialog = new ContentDialog
+            {
+                XamlRoot = XamlRoot,
+                RequestedTheme = ActualTheme,
+                Title = button.Content,
+                Content = new ScrollViewer
+                {
+                    Content = new TextBlock { Text = await reader.ReadToEndAsync(), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true }
+                },
+                CloseButtonText = UiText.Get("Close"),
+                DefaultButton = ContentDialogButton.Close
+            };
+            dialog.Resources["ContentDialogMaxWidth"] = 720d;
+            await dialog.ShowAsync();
+        }
+        finally { _licenseOpen = false; }
     }
 
     private bool TrySave(Preferences choice, TextBlock message)

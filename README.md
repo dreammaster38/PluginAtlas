@@ -206,7 +206,7 @@ A crash can return other codes. The app checks the protocol version, module path
 
 Copyright (c) 2026 Thomas Guenther
 
-This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. This notice applies to all files in this repository unless stated otherwise.
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. This notice applies to all files in this repository unless stated otherwise. The source files carry the notice as well and refer to this section.
 
 In short: you may use, modify and share Plugin Atlas, also commercially. If you distribute a modified version, you must make the source code of the changed files available under the same license. The [license text](LICENSE) is what counts.
 
