@@ -43,12 +43,7 @@ public partial class App : Application
     public App()
     {
         _preferences = _settings.Load();
-        if (_preferences.Language is { } language)
-        {
-            var culture = CultureInfo.GetCultureInfo(language);
-            CultureInfo.DefaultThreadCurrentUICulture = culture;
-            CultureInfo.CurrentUICulture = culture;
-        }
+        UiText.SetLanguage(_preferences.Language);
         InitializeComponent();
     }
 
@@ -58,11 +53,6 @@ public partial class App : Application
     /// <param name="args">Details about the launch request and process.</param>
     protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
     {
-        var localizedLabels = new ResourceDictionary();
-        foreach (var (key, value) in UiText.GetXamlStrings())
-            localizedLabels.Add(key, value);
-        Resources.MergedDictionaries.Add(localizedLabels);
-
         _window = new MainWindow(_settings, _preferences);
         _window.Activate();
     }

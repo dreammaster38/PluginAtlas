@@ -267,9 +267,6 @@
   <data name="Xaml.UpdateRestart" xml:space="preserve">
     <value>Redémarrer maintenant</value>
   </data>
-  <data name="LanguageRestart" xml:space="preserve">
-    <value>La nouvelle langue sera utilisée à la prochaine ouverture de l’application.</value>
-  </data>
   <data name="SettingsSaveFailed" xml:space="preserve">
     <value>Impossible d’enregistrer les paramètres. Détails : {0}</value>
   </data>

@@ -15,20 +15,26 @@ internal static class UiText
 {
     private static readonly ResourceManager Resources = new("PluginAtlas.Localization.Strings", typeof(UiText).Assembly);
 
+    private static CultureInfo? _language;
+
+    /// <summary>The chosen language, or the Windows language if none is chosen.</summary>
+    // Kept here instead of in CultureInfo.CurrentUICulture, because a running analysis would keep the culture it started with.
+    public static CultureInfo Culture => _language ?? CultureInfo.CurrentUICulture;
+
+    public static event Action? LanguageChanged;
+
+    public static void SetLanguage(string? language)
+    {
+        var culture = language is null ? null : CultureInfo.GetCultureInfo(language);
+        if (Equals(culture, _language)) return;
+        _language = culture;
+        LanguageChanged?.Invoke();
+    }
+
     public static string Get(string key) =>
-        Resources.GetString(key, CultureInfo.CurrentUICulture)
+        Resources.GetString(key, Culture)
         ?? throw new InvalidOperationException($"Missing UI resource: {key}");
 
     public static string Format(string key, params object?[] args) =>
         string.Format(CultureInfo.CurrentCulture, Get(key), args);
-
-    public static IEnumerable<KeyValuePair<string, string>> GetXamlStrings()
-    {
-        var defaults = Resources.GetResourceSet(CultureInfo.InvariantCulture, true, false)!;
-        foreach (System.Collections.DictionaryEntry entry in defaults)
-        {
-            if (entry.Key is string key && key.StartsWith("Xaml.", StringComparison.Ordinal))
-                yield return new(key, Get(key));
-        }
-    }
 }

@@ -30,6 +30,7 @@ public sealed partial class AnalyzeFoldersPage : Page
     private bool _ready;
     private bool _busy;
     private bool _refreshing;
+    private Func<string>? _status;
     private long _runId;
 
     public AnalyzeFoldersPage()
@@ -37,19 +38,39 @@ public sealed partial class AnalyzeFoldersPage : Page
         InitializeComponent();
         FormatFilter.Items.Insert(0, UiText.Get("AllFormats"));
         FormatFilter.SelectedIndex = 0;
+        UiText.LanguageChanged += UpdateLanguage;
         DataContext = this;
         _ready = true;
         _links = _linkStore.Load();
         if (_store.Load() is { Folders.Count: > 0 } saved)
         {
             foreach (var folder in saved.Folders) _saved[folder.Root] = folder;
-            Status.Text = UiText.Format("AnalysisRestored", saved.SavedAt.LocalDateTime);
+            ShowStatus(() => UiText.Format("AnalysisRestored", saved.SavedAt.LocalDateTime));
             ShowChanges(saved.Changes ?? []);
         }
         InitializeTableColumns();
         ApplyFilter();
         Unloaded += (_, _) => _operation?.Cancel();
         RefreshControls();
+    }
+
+    private void ShowStatus(Func<string> text)
+    {
+        _status = text;
+        Status.Text = text();
+    }
+
+    private void UpdateLanguage()
+    {
+        _ready = false;
+        var format = FormatFilter.SelectedIndex;
+        FormatFilter.Items[0] = UiText.Get("AllFormats");
+        FormatFilter.SelectedIndex = format;
+        _ready = true;
+        UpdateColumnTexts();
+        if (_status is not null) Status.Text = _status();
+        ShowChanges(_changes);
+        RefreshRows();
     }
 
     internal void UpdateScanFolders(IReadOnlyList<string> paths)
@@ -147,20 +168,20 @@ public sealed partial class AnalyzeFoldersPage : Page
             var folder = folders.First(f => string.Equals(f.Path, update.Root, StringComparison.OrdinalIgnoreCase));
             if (update.Completed is not null) Accept(update.Completed);
             else folder.Status = update.Message;
-            Status.Text = UiText.Format("BatchProgress", completed.Count, folders.Count, update.Message);
+            ShowStatus(() => UiText.Format("BatchProgress", completed.Count, folders.Count, update.Message));
         });
         try
         {
             var results = await _handler.HandleAsync(new(folders.Select(f => f.Path).ToArray(), previousModules), progress, cancellation.Token);
             foreach (var result in results) Accept(result);
-            Status.Text = UiText.Format("BatchDone", completed.Count, failures);
+            ShowStatus(() => UiText.Format("BatchDone", completed.Count, failures));
         }
         catch (OperationCanceledException)
         {
-            Status.Text = UiText.Get("BatchCanceled");
+            ShowStatus(() => UiText.Get("BatchCanceled"));
             foreach (var folder in folders.Where(f => !completed.Contains(f.Path))) folder.Status = UiText.Get("FolderCanceled");
         }
-        catch (Exception ex) { Status.Text = UiText.Format("AnalysisFailed", ex.Message); }
+        catch (Exception ex) { ShowStatus(() => UiText.Format("AnalysisFailed", ex.Message)); }
         finally
         {
             ++_runId; // Ignore already queued progress from this run.
@@ -229,7 +250,7 @@ public sealed partial class AnalyzeFoldersPage : Page
         using var cancellation = new CancellationTokenSource();
         _operation = cancellation;
         SetBusy(true);
-        Status.Text = UiText.Get("Reanalyzing");
+        ShowStatus(() => UiText.Get("Reanalyzing"));
         try
         {
             var snapshot = await Task.Run(() => InstallationSnapshot.Read(row.ModulePath, cancellation.Token), cancellation.Token);
@@ -238,9 +259,9 @@ public sealed partial class AnalyzeFoldersPage : Page
                 snapshot?.SizeBytes, snapshot?.Fingerprint));
             if (SaveAnalysis() is { } saveError) Warnings.Text = saveError;
             RefreshRows();
-            Status.Text = result.Error is null ? UiText.Get("ReanalysisDone") : UiText.Format("PluginError", result.Error);
+            ShowStatus(() => result.Error is null ? UiText.Get("ReanalysisDone") : UiText.Format("PluginError", result.Error));
         }
-        catch (OperationCanceledException) { ShowSelection(); Status.Text = UiText.Get("PluginCanceled"); }
+        catch (OperationCanceledException) { ShowSelection(); ShowStatus(() => UiText.Get("PluginCanceled")); }
         finally { _operation = null; SetBusy(false); }
     }
 }

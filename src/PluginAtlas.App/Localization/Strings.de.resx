@@ -267,9 +267,6 @@
   <data name="Xaml.UpdateRestart" xml:space="preserve">
     <value>Jetzt neu starten</value>
   </data>
-  <data name="LanguageRestart" xml:space="preserve">
-    <value>Die neue Sprache wird beim nächsten App-Start verwendet.</value>
-  </data>
   <data name="SettingsSaveFailed" xml:space="preserve">
     <value>Die Einstellungen konnten nicht gespeichert werden. Details: {0}</value>
   </data>

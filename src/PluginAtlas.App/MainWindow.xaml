@@ -38,10 +38,10 @@
                         IsPaneOpen="False" IsBackButtonVisible="Collapsed" IsSettingsVisible="False"
                         SelectionChanged="Navigation_SelectionChanged">
             <NavigationView.MenuItems>
-                <NavigationViewItem x:Name="LibraryItem" Icon="Library" Content="{StaticResource Xaml.NavLibrary}" />
+                <NavigationViewItem x:Name="LibraryItem" Icon="Library" Content="{Binding [NavLibrary], Source={StaticResource Text}}" />
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>
-                <NavigationViewItem x:Name="SettingsItem" Icon="Setting" Content="{StaticResource Xaml.Settings}" />
+                <NavigationViewItem x:Name="SettingsItem" Icon="Setting" Content="{Binding [Settings], Source={StaticResource Text}}" />
             </NavigationView.FooterMenuItems>
             <Grid>
                 <Grid.RowDefinitions>
@@ -50,7 +50,7 @@
                 </Grid.RowDefinitions>
                 <InfoBar x:Name="UpdateBar">
                     <InfoBar.ActionButton>
-                        <Button Content="{StaticResource Xaml.UpdateRestart}" Click="UpdateRestart_Click" />
+                        <Button Content="{Binding [UpdateRestart], Source={StaticResource Text}}" Click="UpdateRestart_Click" />
                     </InfoBar.ActionButton>
                 </InfoBar>
                 <Frame x:Name="RootFrame" Grid.Row="1" />

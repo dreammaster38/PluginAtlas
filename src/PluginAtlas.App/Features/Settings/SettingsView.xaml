@@ -12,35 +12,35 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ScrollViewer>
         <StackPanel Padding="24" Spacing="16">
-            <TextBlock Text="{StaticResource Xaml.Settings}" Style="{ThemeResource TitleTextBlockStyle}" />
-            <ComboBox x:Name="LanguageChoice" Header="{StaticResource Xaml.Language}" MinWidth="224"
+            <TextBlock Text="{Binding [Settings], Source={StaticResource Text}}" Style="{ThemeResource TitleTextBlockStyle}" />
+            <ComboBox x:Name="LanguageChoice" Header="{Binding [Language], Source={StaticResource Text}}" MinWidth="224"
                       SelectionChanged="Choice_Changed">
-                <ComboBoxItem Content="{StaticResource Xaml.SystemDefault}" />
+                <ComboBoxItem Content="{Binding [SystemDefault], Source={StaticResource Text}}" />
                 <ComboBoxItem Content="Deutsch" />
                 <ComboBoxItem Content="English" />
                 <ComboBoxItem Content="Français" />
                 <ComboBoxItem Content="Español" />
             </ComboBox>
-            <ComboBox x:Name="AppearanceChoice" Header="{StaticResource Xaml.Appearance}" MinWidth="224"
+            <ComboBox x:Name="AppearanceChoice" Header="{Binding [Appearance], Source={StaticResource Text}}" MinWidth="224"
                       SelectionChanged="Choice_Changed">
-                <ComboBoxItem Content="{StaticResource Xaml.SystemDefault}" />
-                <ComboBoxItem Content="{StaticResource Xaml.Light}" />
-                <ComboBoxItem Content="{StaticResource Xaml.Dark}" />
+                <ComboBoxItem Content="{Binding [SystemDefault], Source={StaticResource Text}}" />
+                <ComboBoxItem Content="{Binding [Light], Source={StaticResource Text}}" />
+                <ComboBoxItem Content="{Binding [Dark], Source={StaticResource Text}}" />
             </ComboBox>
             <TextBlock x:Name="SettingsMessage" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
-            <TextBlock Text="{StaticResource Xaml.ScanFolders}" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <TextBlock Text="{Binding [ScanFolders], Source={StaticResource Text}}" Style="{ThemeResource SubtitleTextBlockStyle}" />
             <Grid ColumnSpacing="8">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBox x:Name="FolderPath" PlaceholderText="{StaticResource Xaml.FolderPlaceholder}"
-                         AutomationProperties.Name="{StaticResource Xaml.NewFolder}" />
-                <Button x:Name="BrowseButton" Grid.Column="1" Content="{StaticResource Xaml.Browse}" Click="Browse_Click" />
-                <Button x:Name="AddFolderButton" Grid.Column="2" Content="{StaticResource Xaml.Add}" Click="AddFolder_Click" />
+                <TextBox x:Name="FolderPath" PlaceholderText="{Binding [FolderPlaceholder], Source={StaticResource Text}}"
+                         AutomationProperties.Name="{Binding [NewFolder], Source={StaticResource Text}}" />
+                <Button x:Name="BrowseButton" Grid.Column="1" Content="{Binding [Browse], Source={StaticResource Text}}" Click="Browse_Click" />
+                <Button x:Name="AddFolderButton" Grid.Column="2" Content="{Binding [Add], Source={StaticResource Text}}" Click="AddFolder_Click" />
             </Grid>
-            <Button x:Name="FindFoldersButton" Content="{StaticResource Xaml.FindFolders}" Click="FindFolders_Click"
-                    ToolTipService.ToolTip="{StaticResource Xaml.FindFoldersHint}" />
-            <ItemsControl x:Name="ConfiguredFolders" AutomationProperties.Name="{StaticResource Xaml.ScanFolders}">
+            <Button x:Name="FindFoldersButton" Content="{Binding [FindFolders], Source={StaticResource Text}}" Click="FindFolders_Click"
+                    ToolTipService.ToolTip="{Binding [FindFoldersHint], Source={StaticResource Text}}" />
+            <ItemsControl x:Name="ConfiguredFolders" AutomationProperties.Name="{Binding [ScanFolders], Source={StaticResource Text}}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Grid ColumnSpacing="8" Padding="0,4">
@@ -48,19 +48,19 @@
                                 <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="{Binding}" TextWrapping="Wrap" VerticalAlignment="Center" />
-                            <Button Grid.Column="1" Content="{StaticResource Xaml.Remove}" Click="RemoveFolder_Click"
+                            <Button Grid.Column="1" Content="{Binding [Remove], Source={StaticResource Text}}" Click="RemoveFolder_Click"
                                     AutomationProperties.HelpText="{Binding}" />
                         </Grid>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
             <TextBlock x:Name="FolderMessage" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
-            <TextBlock Text="{StaticResource Xaml.License}" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <TextBlock Text="{Binding [License], Source={StaticResource Text}}" Style="{ThemeResource SubtitleTextBlockStyle}" />
             <StackPanel>
                 <TextBlock Text="© 2026 Thomas Guenther" />
                 <HyperlinkButton Padding="0,5,0,6" Content="Mozilla Public License 2.0" Tag="LICENSE.txt" Click="License_Click" />
-                <HyperlinkButton Padding="0,5,0,6" Content="{StaticResource Xaml.ThirdPartyLicenses}" Tag="THIRD-PARTY-NOTICES.txt" Click="License_Click" />
-                <HyperlinkButton Padding="0,5,0,6" Content="{StaticResource Xaml.SourceCode}" NavigateUri="https://github.com/dreammaster38/PluginAtlas" />
+                <HyperlinkButton Padding="0,5,0,6" Content="{Binding [ThirdPartyLicenses], Source={StaticResource Text}}" Tag="THIRD-PARTY-NOTICES.txt" Click="License_Click" />
+                <HyperlinkButton Padding="0,5,0,6" Content="{Binding [SourceCode], Source={StaticResource Text}}" NavigateUri="https://github.com/dreammaster38/PluginAtlas" />
             </StackPanel>
         </StackPanel>
     </ScrollViewer>

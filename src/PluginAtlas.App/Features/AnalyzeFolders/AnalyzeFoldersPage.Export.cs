@@ -40,9 +40,9 @@ public sealed partial class AnalyzeFoldersPage
                 ExcelExport.Write(workbook, rows);
                 File.WriteAllBytes(file.Path, workbook.ToArray());
             });
-            Status.Text = UiText.Format("ExportDone", rows.Length, file.Path);
+            ShowStatus(() => UiText.Format("ExportDone", rows.Length, file.Path));
         }
-        catch (Exception ex) { Status.Text = UiText.Format("ExportFailed", ex.Message); }
+        catch (Exception ex) { ShowStatus(() => UiText.Format("ExportFailed", ex.Message)); }
         finally { RefreshControls(); }
     }
 
@@ -61,11 +61,11 @@ public sealed partial class AnalyzeFoldersPage
     {
         if (!Path.Exists(path))
         {
-            Status.Text = UiText.Format("PathMissing", path);
+            ShowStatus(() => UiText.Format("PathMissing", path));
             return;
         }
         try { Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{path}\""))?.Dispose(); }
-        catch (System.ComponentModel.Win32Exception ex) { Status.Text = ex.Message; }
+        catch (System.ComponentModel.Win32Exception ex) { ShowStatus(() => ex.Message); }
     }
 
     private void CopyPath(string path)
@@ -76,8 +76,8 @@ public sealed partial class AnalyzeFoldersPage
             content.SetText(path);
             Clipboard.SetContent(content);
             Clipboard.Flush(); // Keep the path available after the app closes.
-            Status.Text = UiText.Get("PathCopied");
+            ShowStatus(() => UiText.Get("PathCopied"));
         }
-        catch (System.Runtime.InteropServices.COMException ex) { Status.Text = ex.Message; }
+        catch (System.Runtime.InteropServices.COMException ex) { ShowStatus(() => ex.Message); }
     }
 }

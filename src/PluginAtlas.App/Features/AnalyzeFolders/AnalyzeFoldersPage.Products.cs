@@ -76,12 +76,12 @@ public sealed partial class AnalyzeFoldersPage
         try { _linkStore.Save(updated); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Status.Text = UiText.Format("SettingsSaveFailed", ex.Message);
+            ShowStatus(() => UiText.Format("SettingsSaveFailed", ex.Message));
             return;
         }
         _links = updated;
         RefreshRows(link.ProductKey);
-        Status.Text = UiText.Get(confirm ? "ProductLinked" : "ProductUnlinked");
+        ShowStatus(() => UiText.Get(confirm ? "ProductLinked" : "ProductUnlinked"));
     }
 
     private static TextBlock DetailText(string text, bool bold = false) => new()

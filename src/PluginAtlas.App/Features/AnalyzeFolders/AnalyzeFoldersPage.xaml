@@ -18,8 +18,8 @@
             <RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <StackPanel Spacing="4">
-            <TextBlock Text="{StaticResource Xaml.LibraryTitle}" Style="{ThemeResource TitleTextBlockStyle}" />
-            <TextBlock Text="{StaticResource Xaml.Guide}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <TextBlock Text="{Binding [LibraryTitle], Source={StaticResource Text}}" Style="{ThemeResource TitleTextBlockStyle}" />
+            <TextBlock Text="{Binding [Guide], Source={StaticResource Text}}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
         </StackPanel>
         <ContentControl x:Name="FolderEditor" Grid.Row="1" HorizontalContentAlignment="Stretch">
             <Grid ColumnSpacing="8">
@@ -28,8 +28,8 @@
                 </Grid.ColumnDefinitions>
                 <ComboBox x:Name="FolderChoice" ItemsSource="{Binding Folders}" HorizontalAlignment="Left"
                           MaxDropDownHeight="320" MaxWidth="720" HorizontalContentAlignment="Stretch"
-                          PlaceholderText="{StaticResource Xaml.ScanFolders}"
-                          AutomationProperties.Name="{StaticResource Xaml.ScanFolders}"
+                          PlaceholderText="{Binding [ScanFolders], Source={StaticResource Text}}"
+                          AutomationProperties.Name="{Binding [ScanFolders], Source={StaticResource Text}}"
                           SelectionChanged="FolderChoice_Changed">
                     <ComboBox.ItemTemplate>
                         <DataTemplate x:DataType="feature:FolderEntry">
@@ -38,25 +38,25 @@
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>
-                <Button x:Name="AnalyzeFolderButton" Grid.Column="1" Content="{StaticResource Xaml.Analyze}"
+                <Button x:Name="AnalyzeFolderButton" Grid.Column="1" Content="{Binding [Analyze], Source={StaticResource Text}}"
                         IsEnabled="False" Click="AnalyzeFolder_Click" />
-                <Button x:Name="AnalyzeAllButton" Grid.Column="2" Content="{StaticResource Xaml.AnalyzeAll}"
+                <Button x:Name="AnalyzeAllButton" Grid.Column="2" Content="{Binding [AnalyzeAll], Source={StaticResource Text}}"
                         Style="{ThemeResource AccentButtonStyle}" Click="AnalyzeAll_Click" />
             </Grid>
         </ContentControl>
         <Grid Grid.Row="2" ColumnSpacing="12">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="150" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-            <TextBox x:Name="Search" PlaceholderText="{StaticResource Xaml.SearchPlaceholder}" TextChanged="Filter_Changed" AutomationProperties.Name="{StaticResource Xaml.Search}" />
-            <ComboBox x:Name="FormatFilter" Grid.Column="1" HorizontalAlignment="Stretch" SelectionChanged="Format_Changed" AutomationProperties.Name="{StaticResource Xaml.FormatFilter}">
+            <TextBox x:Name="Search" PlaceholderText="{Binding [SearchPlaceholder], Source={StaticResource Text}}" TextChanged="Filter_Changed" AutomationProperties.Name="{Binding [Search], Source={StaticResource Text}}" />
+            <ComboBox x:Name="FormatFilter" Grid.Column="1" HorizontalAlignment="Stretch" SelectionChanged="Format_Changed" AutomationProperties.Name="{Binding [FormatFilter], Source={StaticResource Text}}">
                 <x:String>VST3</x:String><x:String>AAX</x:String>
             </ComboBox>
-            <Button x:Name="ExportButton" Grid.Column="2" Content="{StaticResource Xaml.Export}" IsEnabled="False" Click="Export_Click"
-                    ToolTipService.ToolTip="{StaticResource Xaml.ExportHint}" />
-            <Button x:Name="CancelButton" Grid.Column="3" Content="{StaticResource Xaml.Cancel}" IsEnabled="False" Click="Cancel_Click" />
+            <Button x:Name="ExportButton" Grid.Column="2" Content="{Binding [Export], Source={StaticResource Text}}" IsEnabled="False" Click="Export_Click"
+                    ToolTipService.ToolTip="{Binding [ExportHint], Source={StaticResource Text}}" />
+            <Button x:Name="CancelButton" Grid.Column="3" Content="{Binding [Cancel], Source={StaticResource Text}}" IsEnabled="False" Click="Cancel_Click" />
         </Grid>
         <Grid Grid.Row="3" ColumnSpacing="16">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="300" /></Grid.ColumnDefinitions>
-            <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled" AutomationProperties.Name="{StaticResource Xaml.ResultsTable}" HorizontalContentAlignment="Left">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled" AutomationProperties.Name="{Binding [ResultsTable], Source={StaticResource Text}}" HorizontalContentAlignment="Left">
                 <Grid Width="1522" HorizontalAlignment="Left">
                     <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
                     <Grid x:Name="ColumnHeaders" Padding="12,8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
@@ -64,7 +64,7 @@
                             <ColumnDefinition Width="200" /><ColumnDefinition Width="120" /><ColumnDefinition Width="150" /><ColumnDefinition Width="112" /><ColumnDefinition Width="116" /><ColumnDefinition Width="230" /><ColumnDefinition Width="320" /><ColumnDefinition Width="150" />
                         </Grid.ColumnDefinitions>
                     </Grid>
-                    <ListView x:Name="ModuleList" Grid.Row="1" ItemsSource="{Binding VisibleRows}" SelectionChanged="Module_Selected" SelectionMode="Single" ScrollViewer.HorizontalScrollMode="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{StaticResource Xaml.PluginResults}">
+                    <ListView x:Name="ModuleList" Grid.Row="1" ItemsSource="{Binding VisibleRows}" SelectionChanged="Module_Selected" SelectionMode="Single" ScrollViewer.HorizontalScrollMode="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{Binding [PluginResults], Source={StaticResource Text}}">
                         <ListView.ItemContainerStyle><Style TargetType="ListViewItem"><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Padding" Value="0" /></Style></ListView.ItemContainerStyle>
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="feature:PluginProductRow">
@@ -102,7 +102,7 @@
             <Border Grid.Column="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
                 <Grid RowSpacing="12">
                     <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
-                    <TextBlock x:Name="DetailName" Text="{StaticResource Xaml.SelectEntry}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                    <TextBlock x:Name="DetailName" Text="{Binding [SelectEntry], Source={StaticResource Text}}" TextWrapping="Wrap" FontWeight="SemiBold" />
                     <ScrollViewer Grid.Row="1">
                         <StackPanel Spacing="18">
                             <Border x:Name="ProductPreview" Visibility="Collapsed"
@@ -116,9 +116,9 @@
         </Grid>
         <StackPanel Grid.Row="4" Spacing="6">
             <ProgressBar x:Name="ScanProgress" IsIndeterminate="True" Visibility="Collapsed" />
-            <TextBlock x:Name="Status" Text="{StaticResource Xaml.Ready}" TextWrapping="Wrap" />
+            <TextBlock x:Name="Status" Text="{Binding [Ready], Source={StaticResource Text}}" TextWrapping="Wrap" />
             <HyperlinkButton x:Name="ChangesButton" Padding="0,2" Visibility="Collapsed" Click="Changes_Click" />
-            <TextBlock x:Name="Summary" Text="{StaticResource Xaml.NoResults}" />
+            <TextBlock x:Name="Summary" Text="{Binding [NoResults], Source={StaticResource Text}}" />
             <TextBlock x:Name="Warnings" TextWrapping="Wrap" MaxHeight="54" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
         </StackPanel>
     </Grid>

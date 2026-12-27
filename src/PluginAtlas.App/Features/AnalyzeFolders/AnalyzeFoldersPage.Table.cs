@@ -28,7 +28,7 @@ public sealed partial class AnalyzeFoldersPage
         ("Status", Symbol.Flag, row => row.Status)
     ];
 
-    private readonly List<(Button Header, TextBlock Arrow, TextBox Filter, string Label)> _columnControls = [];
+    private readonly List<(Button Header, TextBlock Title, TextBlock Arrow, TextBox Filter)> _columnControls = [];
     private int _sortColumn;
     private bool _sortDescending;
 
@@ -38,7 +38,6 @@ public sealed partial class AnalyzeFoldersPage
         {
             var column = index;
             var (key, symbol, _) = TableColumns[column];
-            var label = UiText.Get("Xaml." + key);
             var header = new Button
             {
                 HorizontalAlignment = HorizontalAlignment.Stretch,
@@ -54,7 +53,6 @@ public sealed partial class AnalyzeFoldersPage
             };
             var title = new TextBlock
             {
-                Text = label,
                 FontSize = 13,
                 VerticalAlignment = VerticalAlignment.Center,
                 TextTrimming = TextTrimming.CharacterEllipsis
@@ -72,18 +70,13 @@ public sealed partial class AnalyzeFoldersPage
             header.Content = headerContent;
             header.Click += (_, _) => SortBy(column);
             AutomationProperties.SetAutomationId(header, "Sort" + key);
-            ToolTipService.SetToolTip(header, UiText.Format("SortColumn", label));
 
             var filter = new TextBox
             {
                 MinWidth = 0,
-                Padding = new Thickness(6, 4, 6, 4),
-                PlaceholderText = UiText.Get("ColumnFilter")
+                Padding = new Thickness(6, 4, 6, 4)
             };
-            var filterLabel = UiText.Format("FilterColumn", label);
-            AutomationProperties.SetName(filter, filterLabel);
             AutomationProperties.SetAutomationId(filter, "Filter" + key);
-            ToolTipService.SetToolTip(filter, filterLabel);
             filter.TextChanged += Filter_Changed;
 
             var controls = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 6, 0) };
@@ -91,7 +84,22 @@ public sealed partial class AnalyzeFoldersPage
             controls.Children.Add(filter);
             Grid.SetColumn(controls, column);
             ColumnHeaders.Children.Add(controls);
-            _columnControls.Add((header, arrow, filter, label));
+            _columnControls.Add((header, title, arrow, filter));
+        }
+        UpdateColumnTexts();
+    }
+
+    private void UpdateColumnTexts()
+    {
+        for (var index = 0; index < _columnControls.Count; index++)
+        {
+            var (header, title, _, filter) = _columnControls[index];
+            title.Text = UiText.Get("Xaml." + TableColumns[index].Key);
+            ToolTipService.SetToolTip(header, UiText.Format("SortColumn", title.Text));
+            filter.PlaceholderText = UiText.Get("ColumnFilter");
+            var filterLabel = UiText.Format("FilterColumn", title.Text);
+            AutomationProperties.SetName(filter, filterLabel);
+            ToolTipService.SetToolTip(filter, filterLabel);
         }
         UpdateSortHeaders();
     }
@@ -108,11 +116,11 @@ public sealed partial class AnalyzeFoldersPage
     {
         for (var index = 0; index < _columnControls.Count; index++)
         {
-            var (header, arrow, _, label) = _columnControls[index];
+            var (header, title, arrow, _) = _columnControls[index];
             var active = index == _sortColumn;
             arrow.Text = _sortDescending ? "↓" : "↑";
             arrow.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
-            var name = UiText.Format("SortColumn", label);
+            var name = UiText.Format("SortColumn", title.Text);
             var direction = _sortDescending ? "SortDescending" : "SortAscending";
             AutomationProperties.SetName(header, active ? $"{name} ({UiText.Get(direction)})" : name);
         }
@@ -131,7 +139,7 @@ public sealed partial class AnalyzeFoldersPage
             && (query.Length == 0 || TableColumns.Any(column => Matches(column.Value(row), query)))
             && filters.All(filter => Matches(filter.Value(row), filter.Query)));
         var key = TableColumns[_sortColumn].Value;
-        var comparer = CultureInfo.CurrentUICulture.CompareInfo.GetStringComparer(
+        var comparer = UiText.Culture.CompareInfo.GetStringComparer(
             CompareOptions.IgnoreCase | CompareOptions.NumericOrdering);
         return _sortDescending ? matching.OrderByDescending(key, comparer) : matching.OrderBy(key, comparer);
     }

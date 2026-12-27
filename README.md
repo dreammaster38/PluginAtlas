@@ -80,7 +80,7 @@ Many products are installed as both VST3 and AAX. Plugin Atlas suggests possible
 
 - Add or remove scan folders. Removing a folder from the list does not delete any files.
 - **Find standard folders** adds the standard VST3 and AAX folders of all fixed drives that are missing from the list.
-- Use the app in English, German, French or Spanish, or follow the Windows language. A new language takes effect after a restart.
+- Use the app in English, German, French or Spanish, or follow the Windows language.
 - Choose a light or dark appearance, or follow Windows.
 
 ![Settings with language, appearance and scan folders](docs/images/settings.png)

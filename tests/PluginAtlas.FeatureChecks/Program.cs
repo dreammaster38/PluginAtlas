@@ -28,6 +28,16 @@ foreach (var (culture, title, action) in new[]
     Console.WriteLine($"PASS: localization for {culture}");
 }
 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
+var languageChanges = 0;
+UiText.LanguageChanged += () => languageChanges++;
+UiText.SetLanguage("fr");
+UiText.SetLanguage("fr");
+if (UiText.Get("Xaml.AnalyzeAll") != "Tout analyser" || languageChanges != 1)
+    throw new Exception("The chosen language did not apply immediately");
+UiText.SetLanguage(null);
+if (UiText.Get("Xaml.AnalyzeAll") != "Alle analysieren" || languageChanges != 2)
+    throw new Exception("The Windows language was not restored");
+Console.WriteLine("PASS: a language change applies immediately");
 
 var settingsPath = Path.Combine(Path.GetTempPath(), $"PluginAtlas-check-{Guid.NewGuid():N}.json");
 var settings = new PreferencesStore(settingsPath);

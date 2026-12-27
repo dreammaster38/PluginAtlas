@@ -21,7 +21,6 @@ public sealed partial class SettingsView : UserControl
     private Preferences _current = new();
     private readonly ObservableCollection<string> _scanFolders = [];
     private Window? _hostWindow;
-    private string? _startupLanguage;
     private bool _updating;
     private bool _licenseOpen;
     internal IReadOnlyList<string> ScanFolders => _scanFolders;
@@ -33,7 +32,6 @@ public sealed partial class SettingsView : UserControl
     internal void Initialize(PreferencesStore store, Preferences preferences, Window hostWindow)
     {
         _current = preferences;
-        _startupLanguage = preferences.Language;
         _hostWindow = hostWindow;
         foreach (var path in (preferences.ScanFolders ?? PreferencesStore.DefaultScanFolders())
                      .Where(path => !string.IsNullOrWhiteSpace(path) && Path.IsPathFullyQualified(path))
@@ -50,6 +48,8 @@ public sealed partial class SettingsView : UserControl
     private void SetChoices()
     {
         _updating = true;
+        // A closed ComboBox shows a new text only after a new selection.
+        LanguageChoice.SelectedIndex = AppearanceChoice.SelectedIndex = -1;
         LanguageChoice.SelectedIndex = PreferencesStore.Languages.ToList().IndexOf(_current.Language);
         AppearanceChoice.SelectedIndex = (int)_current.Appearance;
         _updating = false;
@@ -60,6 +60,7 @@ public sealed partial class SettingsView : UserControl
         if (_updating || _store is null || LanguageChoice.SelectedIndex < 0 || AppearanceChoice.SelectedIndex < 0)
             return;
 
+        var previousLanguage = _current.Language;
         var choice = _current with
         {
             Language = PreferencesStore.Languages[LanguageChoice.SelectedIndex],
@@ -71,7 +72,12 @@ public sealed partial class SettingsView : UserControl
             return;
         }
         AppearanceChanged?.Invoke(choice.Appearance);
-        SettingsMessage.Text = choice.Language == _startupLanguage ? "" : UiText.Get("LanguageRestart");
+        SettingsMessage.Text = "";
+        if (choice.Language == previousLanguage) return;
+        FolderMessage.Text = "";
+        UiText.SetLanguage(choice.Language);
+        // The selection cannot be changed again until this event has ended.
+        DispatcherQueue.TryEnqueue(SetChoices);
     }
 
     private void AddFolder_Click(object sender, RoutedEventArgs e) => AddFolder(FolderPath.Text);
