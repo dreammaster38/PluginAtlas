@@ -53,6 +53,14 @@ public sealed partial class AnalyzeFoldersPage
     private async Task MoveAaxAsync(AaxMoveKind kind, IReadOnlyList<AaxCandidate> candidates, string? preselected = null)
     {
         if (_busy) return;
+        await ChooseAndMoveAaxAsync(kind, candidates, preselected);
+        // The button that opened the dialog was disabled or replaced meanwhile and has lost the focus.
+        if (preselected is not null && ModuleList.SelectedItem is not null) ModuleList.Focus(FocusState.Programmatic);
+        else AaxButton.Focus(FocusState.Programmatic);
+    }
+
+    private async Task ChooseAndMoveAaxAsync(AaxMoveKind kind, IReadOnlyList<AaxCandidate> candidates, string? preselected)
+    {
         SetBusy(true);
         CancelButton.IsEnabled = false; // Moving takes only a moment and cannot be interrupted.
         IReadOnlyList<AaxMoveResult> results = [];
@@ -74,7 +82,7 @@ public sealed partial class AnalyzeFoldersPage
         // The affected folders are read again, so the table and the list of changes match the disk.
         var changed = moved.SelectMany(result => new[] { result.Path, ShelveAaxPluginsHandler.TargetFor(kind, result.Path)! }).ToArray();
         await AnalyzeAsync(Folders.Where(folder => changed.Any(path => path.StartsWith(
-            AnalyzeFoldersHandler.NormalizeRoot(folder.Path) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))).ToArray());
+            AnalyzeFoldersHandler.NormalizeRoot(folder.Path) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))).ToArray(), announce: false);
         ShowStatus(() => UiText.Format(kind == AaxMoveKind.Shelve ? "ShelveDone" : "RestoreDone", moved.Length, failures.Length));
         if (failures.Length > 0) await ShelveAaxPluginsDialog.ShowFailuresAsync(this, failures);
     }

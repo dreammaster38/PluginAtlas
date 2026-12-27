@@ -16,6 +16,7 @@ public sealed class FolderEntry(string path) : INotifyPropertyChanged
     public string Path { get; } = path;
     public string AnalyzeLabel => UiText.Format("AnalyzeFolderLabel", Path);
     public string RemoveLabel => UiText.Format("RemoveFolderLabel", Path);
+    public override string ToString() => Path; // Screen readers read this as the name of the entry.
     private string _status = UiText.Get("Pending");
     public string Status
     {

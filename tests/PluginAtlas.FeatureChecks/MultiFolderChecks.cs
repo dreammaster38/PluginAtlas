@@ -94,6 +94,9 @@ internal static class MultiFolderChecks
             var synth = products.Single(p => p.Name == "Test Synth Ä" && p.Formats.Contains("VST3"));
             Check(products.Count == 4 && synth.Installations.Count == 3 && synth.Suggestions.Count == 1,
                 "VST3 copies group by class ID and matching AAX remains separate");
+            Check(synth.ToString().StartsWith("Test Synth Ä, VST3, Plugin Atlas Test, 2.0.0, Instrument, ") &&
+                  products.Where(p => p.Formats is ["AAX"]).All(p => p.ToString().StartsWith($"{p.Name}, AAX, Format erkannt")),
+                "screen readers get a readable row name");
             var link = synth.Suggestions.Single().Link;
             var linked = ProductCatalog.Group(rows, [link]);
             var linkedSynth = linked.Single(p => p.Key == synth.Key);

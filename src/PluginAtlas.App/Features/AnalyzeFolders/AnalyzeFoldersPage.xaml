@@ -18,7 +18,7 @@
             <RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <StackPanel Spacing="4">
-            <TextBlock Text="{Binding [LibraryTitle], Source={StaticResource Text}}" Style="{ThemeResource TitleTextBlockStyle}" />
+            <TextBlock Text="{Binding [LibraryTitle], Source={StaticResource Text}}" Style="{ThemeResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
             <TextBlock Text="{Binding [Guide], Source={StaticResource Text}}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
         </StackPanel>
         <ContentControl x:Name="FolderEditor" Grid.Row="1" HorizontalContentAlignment="Stretch">
@@ -53,6 +53,7 @@
             <Button x:Name="ExportButton" Grid.Column="2" Content="{Binding [Export], Source={StaticResource Text}}" IsEnabled="False" Click="Export_Click"
                     ToolTipService.ToolTip="{Binding [ExportHint], Source={StaticResource Text}}" />
             <DropDownButton x:Name="AaxButton" Grid.Column="3" Content="{Binding [ManageAax], Source={StaticResource Text}}"
+                            AutomationProperties.Name="{Binding [ManageAaxHint], Source={StaticResource Text}}"
                             ToolTipService.ToolTip="{Binding [ManageAaxHint], Source={StaticResource Text}}">
                 <DropDownButton.Flyout>
                     <MenuFlyout>
@@ -111,7 +112,7 @@
             <Border Grid.Column="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
                 <Grid RowSpacing="12">
                     <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
-                    <TextBlock x:Name="DetailName" Text="{Binding [SelectEntry], Source={StaticResource Text}}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                    <TextBlock x:Name="DetailName" AutomationProperties.HeadingLevel="Level2" Text="{Binding [SelectEntry], Source={StaticResource Text}}" TextWrapping="Wrap" FontWeight="SemiBold" />
                     <ScrollViewer Grid.Row="1">
                         <StackPanel Spacing="18">
                             <Border x:Name="ProductPreview" Visibility="Collapsed"
@@ -125,7 +126,7 @@
         </Grid>
         <StackPanel Grid.Row="4" Spacing="6">
             <ProgressBar x:Name="ScanProgress" IsIndeterminate="True" Visibility="Collapsed" />
-            <TextBlock x:Name="Status" Text="{Binding [Ready], Source={StaticResource Text}}" TextWrapping="Wrap" />
+            <TextBlock x:Name="Status" AutomationProperties.LiveSetting="Polite" Text="{Binding [Ready], Source={StaticResource Text}}" TextWrapping="Wrap" />
             <HyperlinkButton x:Name="ChangesButton" Padding="0,2" Visibility="Collapsed" Click="Changes_Click" />
             <TextBlock x:Name="Summary" Text="{Binding [NoResults], Source={StaticResource Text}}" />
             <TextBlock x:Name="Warnings" TextWrapping="Wrap" MaxHeight="54" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />

@@ -8,6 +8,7 @@
 
 using System.Collections.ObjectModel;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using PluginAtlas.Features.AnalyzeFolders;
 using PluginAtlas.Localization;
@@ -27,7 +28,17 @@ public sealed partial class SettingsView : UserControl
     internal event Action<Appearance>? AppearanceChanged;
     internal event Action<IReadOnlyList<string>>? ScanFoldersChanged;
 
-    public SettingsView() => InitializeComponent();
+    public SettingsView()
+    {
+        InitializeComponent();
+        // A TextBlock does not report a new text to screen readers by itself.
+        foreach (var message in new[] { SettingsMessage, FolderMessage })
+            message.RegisterPropertyChangedCallback(TextBlock.TextProperty, (_, _) =>
+            {
+                if (message.Text.Length > 0)
+                    FrameworkElementAutomationPeer.CreatePeerForElement(message)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+            });
+    }
 
     internal void Initialize(PreferencesStore store, Preferences preferences, Window hostWindow)
     {

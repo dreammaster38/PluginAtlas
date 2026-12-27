@@ -44,6 +44,10 @@ public sealed class PluginProductRow
     internal IReadOnlyList<PluginTableRow> Installations { get; }
     internal List<ProductSuggestion> Suggestions { get; } = [];
 
+    // Screen readers read this as the name of the table row.
+    public override string ToString() =>
+        string.Join(", ", new[] { Name, Format, Vendor, Version, Kind, Status }.Where(value => value != "—"));
+
     private static string Join(IEnumerable<string> values)
     {
         var known = values.Where(value => !string.IsNullOrWhiteSpace(value) && value != "—")

@@ -12,7 +12,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ScrollViewer>
         <StackPanel Padding="24" Spacing="16">
-            <TextBlock Text="{Binding [Settings], Source={StaticResource Text}}" Style="{ThemeResource TitleTextBlockStyle}" />
+            <TextBlock Text="{Binding [Settings], Source={StaticResource Text}}" Style="{ThemeResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
             <ComboBox x:Name="LanguageChoice" Header="{Binding [Language], Source={StaticResource Text}}" MinWidth="224"
                       SelectionChanged="Choice_Changed">
                 <ComboBoxItem Content="{Binding [SystemDefault], Source={StaticResource Text}}" />
@@ -28,7 +28,7 @@
                 <ComboBoxItem Content="{Binding [Dark], Source={StaticResource Text}}" />
             </ComboBox>
             <TextBlock x:Name="SettingsMessage" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
-            <TextBlock Text="{Binding [ScanFolders], Source={StaticResource Text}}" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <TextBlock Text="{Binding [ScanFolders], Source={StaticResource Text}}" Style="{ThemeResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
             <Grid ColumnSpacing="8">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" />
@@ -55,7 +55,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
             <TextBlock x:Name="FolderMessage" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
-            <TextBlock Text="{Binding [License], Source={StaticResource Text}}" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <TextBlock Text="{Binding [License], Source={StaticResource Text}}" Style="{ThemeResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
             <StackPanel>
                 <TextBlock Text="© 2026 Thomas Guenther" />
                 <HyperlinkButton Padding="0,5,0,6" Content="Mozilla Public License 2.0" Tag="LICENSE.txt" Click="License_Click" />

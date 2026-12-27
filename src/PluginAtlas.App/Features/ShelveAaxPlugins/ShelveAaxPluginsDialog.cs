@@ -8,6 +8,7 @@
 
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using PluginAtlas.Localization;
 
@@ -65,8 +66,13 @@ internal static class ShelveAaxPluginsDialog
             all.IsChecked = count == 0 ? false : count == candidates.Count ? true : null;
             dialog.PrimaryButtonText = UiText.Format(shelve ? "ShelveAction" : "RestoreAction", count);
             dialog.IsPrimaryButtonEnabled = count > 0;
-            warning.Message = UiText.Format("ShelveWarning", unmatched);
+            var message = UiText.Format("ShelveWarning", unmatched);
+            var changed = warning.IsOpen && unmatched > 0 && warning.Message != message;
+            warning.Message = message;
             warning.IsOpen = unmatched > 0;
+            // The InfoBar announces itself only when it opens.
+            if (changed) FrameworkElementAutomationPeer.CreatePeerForElement(list)?.RaiseNotificationEvent(
+                AutomationNotificationKind.Other, AutomationNotificationProcessing.ImportantMostRecent, message, "ShelveWarning");
         }
         list.SelectionChanged += (_, _) => Update();
         if (preselected is not null)

@@ -9,6 +9,7 @@
 using PluginAtlas.Localization;
 using System.Collections.ObjectModel;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using PluginAtlas.Features.InspectPlugin;
 using PluginAtlas.Features.ScanLibrary;
@@ -54,10 +55,11 @@ public sealed partial class AnalyzeFoldersPage : Page
         RefreshControls();
     }
 
-    private void ShowStatus(Func<string> text)
+    private void ShowStatus(Func<string> text, bool announce = true)
     {
         _status = text;
         Status.Text = text();
+        if (announce) FrameworkElementAutomationPeer.CreatePeerForElement(Status)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
     }
 
     private void UpdateLanguage()
@@ -122,7 +124,7 @@ public sealed partial class AnalyzeFoldersPage : Page
 
     private async void AnalyzeAll_Click(object sender, RoutedEventArgs e) => await AnalyzeAsync(Folders.ToArray());
 
-    private async Task AnalyzeAsync(IReadOnlyList<FolderEntry> folders)
+    private async Task AnalyzeAsync(IReadOnlyList<FolderEntry> folders, bool announce = true)
     {
         if (_busy || folders.Count == 0) return;
         using var cancellation = new CancellationTokenSource();
@@ -137,6 +139,7 @@ public sealed partial class AnalyzeFoldersPage : Page
         var previousModules = _catalog.Modules;
         IReadOnlyList<ModuleChange> changes = [];
         foreach (var folder in folders) folder.Status = UiText.Get("Queued");
+        ShowStatus(() => UiText.Get("Scanning"), announce);
 
         void Accept(FolderAnalysisResult result)
         {
@@ -168,13 +171,14 @@ public sealed partial class AnalyzeFoldersPage : Page
             var folder = folders.First(f => string.Equals(f.Path, update.Root, StringComparison.OrdinalIgnoreCase));
             if (update.Completed is not null) Accept(update.Completed);
             else folder.Status = update.Message;
-            ShowStatus(() => UiText.Format("BatchProgress", completed.Count, folders.Count, update.Message));
+            // Screen readers announce only the start and the result, not every plug-in.
+            ShowStatus(() => UiText.Format("BatchProgress", completed.Count, folders.Count, update.Message), announce: false);
         });
         try
         {
             var results = await _handler.HandleAsync(new(folders.Select(f => f.Path).ToArray(), previousModules), progress, cancellation.Token);
             foreach (var result in results) Accept(result);
-            ShowStatus(() => UiText.Format("BatchDone", completed.Count, failures));
+            ShowStatus(() => UiText.Format("BatchDone", completed.Count, failures), announce);
         }
         catch (OperationCanceledException)
         {
