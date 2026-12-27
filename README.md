@@ -87,6 +87,8 @@ If you no longer need the AAX version of a plug-in, you can take it out of Pro T
 
 Close Pro Tools first. Windows asks for administrator rights if the folder is protected, which is the case for the standard folder. An installer or update can put a shelved plug-in back into `Plug-Ins`.
 
+![Dialog for shelving AAX plug-ins, with their VST3 matches and a note about unconfirmed ones](docs/images/shelve.png)
+
 ### Settings
 
 - Add or remove scan folders. Removing a folder from the list does not delete any files.
