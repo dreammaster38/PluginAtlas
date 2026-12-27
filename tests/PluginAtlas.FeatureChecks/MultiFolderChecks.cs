@@ -12,6 +12,21 @@ using PluginAtlas.Features.ScanLibrary;
 
 internal static class MultiFolderChecks
 {
+    // Leftovers are stopped as well, because they would lock the fixture folder and hide the failed check.
+    public static int StopLeftovers(string scanner)
+    {
+        var running = System.Diagnostics.Process.GetProcessesByName(Path.GetFileNameWithoutExtension(scanner));
+        foreach (var process in running)
+        {
+            using (process)
+            {
+                process.Kill();
+                process.WaitForExit();
+            }
+        }
+        return running.Length;
+    }
+
     public static async Task RunAsync(string scanner, string fixture, string crash, string hang)
     {
         var root = Path.Combine(Path.GetTempPath(), "PluginAtlasMultiFolderChecks", Guid.NewGuid().ToString("N"));
@@ -129,7 +144,7 @@ internal static class MultiFolderChecks
             catch (OperationCanceledException) { }
             Check(retained.GetRows().Count == 3 && retained.GetRows().Any(r => r.Name == "Previous"),
                 "cancellation retains completed folders and previous snapshot of unfinished folder");
-            Check(System.Diagnostics.Process.GetProcessesByName("PluginAtlas.Scanner.Native").Length == 0,
+            Check(StopLeftovers(scanner) == 0,
                 "multi-folder timeout/cancellation leaves no scanner processes");
             var empty = Path.Combine(root, "Empty");
             Directory.CreateDirectory(empty);

@@ -54,14 +54,16 @@ finally { File.Delete(settingsPath); }
 
 if (args.Length != 1) throw new ArgumentException("Supply the native Release build directory.");
 var native = Path.GetFullPath(args[0]);
-var scanner = Path.Combine(native, "PluginAtlas.Scanner.Native.exe");
 var fixture = Path.Combine(native, "MetadataFixture.vst3");
 var hang = Path.Combine(native, "HangFixture.vst3");
 var crash = Path.Combine(native, "CrashFixture.vst3");
 var root = Path.Combine(Path.GetTempPath(), "PluginAtlasChecks", Guid.NewGuid().ToString("N"));
 Directory.CreateDirectory(root);
+// A unique process name keeps scanners of a running app or another test run out of the leftover checks.
+var scanner = Path.Combine(root, $"PluginAtlas.Checks.{Guid.NewGuid():N}.exe");
 try
 {
+    File.Copy(Path.Combine(native, "PluginAtlas.Scanner.Native.exe"), scanner);
     void Check(bool success, string name)
     {
         if (!success) throw new Exception("FAIL: " + name);
@@ -99,9 +101,7 @@ try
     using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(500));
     try { await inspector.HandleAsync(new(hang), cancellation.Token); throw new Exception("Cancellation ignored"); }
     catch (OperationCanceledException) { Console.WriteLine("PASS: caller cancellation"); }
-    var running = Process.GetProcessesByName("PluginAtlas.Scanner.Native");
-    Check(running.Length == 0, "no child scanner left after timeout/cancellation");
-    foreach (var process in running) process.Dispose();
+    Check(MultiFolderChecks.StopLeftovers(scanner) == 0, "no child scanner left after timeout/cancellation");
     Check((await new InspectPluginHandler(Path.Combine(root, "missing.exe")).HandleAsync(new(fixture))).Error is not null, "missing scanner reported");
     Check((await inspector.HandleAsync(new(Path.Combine(root, "Synth.aaxplugin")))).Error is not null, "unsupported format reported");
 }
