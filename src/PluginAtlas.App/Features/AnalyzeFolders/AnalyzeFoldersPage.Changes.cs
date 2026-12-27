@@ -17,6 +17,7 @@ namespace PluginAtlas.Features.AnalyzeFolders;
 public sealed partial class AnalyzeFoldersPage
 {
     private IReadOnlyList<ModuleChange> _changes = [];
+    private bool _changesOpen;
 
     private void ShowChanges(IReadOnlyList<ModuleChange> changes)
     {
@@ -29,6 +30,7 @@ public sealed partial class AnalyzeFoldersPage
 
     private async void Changes_Click(object sender, RoutedEventArgs e)
     {
+        if (_changesOpen) return;
         var content = new StackPanel { Spacing = 12 };
         foreach (var (kind, title) in new[]
         {
@@ -44,7 +46,7 @@ public sealed partial class AnalyzeFoldersPage
             foreach (var change in changes)
                 content.Children.Add(DetailText($"{Describe(change)}\n{change.Path}"));
         }
-        ChangesButton.IsEnabled = false;
+        _changesOpen = true; // A disabled button would lose the focus.
         try
         {
             var dialog = new ContentDialog
@@ -59,7 +61,7 @@ public sealed partial class AnalyzeFoldersPage
             dialog.Resources["ContentDialogMaxWidth"] = 720d;
             await dialog.ShowAsync();
         }
-        finally { ChangesButton.IsEnabled = true; }
+        finally { _changesOpen = false; }
     }
 
     private static string Describe(ModuleChange change)

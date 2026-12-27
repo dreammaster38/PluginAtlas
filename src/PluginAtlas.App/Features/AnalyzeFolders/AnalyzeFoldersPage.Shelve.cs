@@ -55,7 +55,7 @@ public sealed partial class AnalyzeFoldersPage
         if (_busy) return;
         await ChooseAndMoveAaxAsync(kind, candidates, preselected);
         // The button that opened the dialog was disabled or replaced meanwhile and has lost the focus.
-        if (preselected is not null && ModuleList.SelectedItem is not null) ModuleList.Focus(FocusState.Programmatic);
+        if (preselected is not null && ModuleList.SelectedItem is not null) FocusSelectedRow();
         else AaxButton.Focus(FocusState.Programmatic);
     }
 

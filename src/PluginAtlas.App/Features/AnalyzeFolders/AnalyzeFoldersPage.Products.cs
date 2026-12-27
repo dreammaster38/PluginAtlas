@@ -88,6 +88,7 @@ public sealed partial class AnalyzeFoldersPage
         }
         _links = updated;
         RefreshRows(link.ProductKey);
+        FocusSelectedRow();
         ShowStatus(() => UiText.Get(confirm ? "ProductLinked" : "ProductUnlinked"));
     }
 

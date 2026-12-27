@@ -119,18 +119,19 @@ public sealed partial class AnalyzeFoldersPage : Page
 
     private async void AnalyzeFolder_Click(object sender, RoutedEventArgs e)
     {
-        if (FolderChoice.SelectedItem is FolderEntry folder) await AnalyzeAsync(new[] { folder });
+        if (FolderChoice.SelectedItem is FolderEntry folder) await AnalyzeAsync(new[] { folder }, trigger: AnalyzeFolderButton);
     }
 
-    private async void AnalyzeAll_Click(object sender, RoutedEventArgs e) => await AnalyzeAsync(Folders.ToArray());
+    private async void AnalyzeAll_Click(object sender, RoutedEventArgs e) => await AnalyzeAsync(Folders.ToArray(), trigger: AnalyzeAllButton);
 
-    private async Task AnalyzeAsync(IReadOnlyList<FolderEntry> folders, bool announce = true)
+    private async Task AnalyzeAsync(IReadOnlyList<FolderEntry> folders, bool announce = true, Button? trigger = null)
     {
         if (_busy || folders.Count == 0) return;
         using var cancellation = new CancellationTokenSource();
         _operation = cancellation;
         var runId = ++_runId;
         SetBusy(true);
+        if (trigger is not null) CancelButton.Focus(FocusState.Programmatic);
         Warnings.Text = "";
         var warnings = new List<string>();
         var completed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -190,7 +191,10 @@ public sealed partial class AnalyzeFoldersPage : Page
         {
             ++_runId; // Ignore already queued progress from this run.
             _operation = null;
+            // The user may have moved on to another control during the analysis.
+            var returnFocus = CancelButton.FocusState != FocusState.Unfocused;
             SetBusy(false);
+            if (returnFocus) trigger?.Focus(FocusState.Programmatic);
         }
     }
 
@@ -255,6 +259,7 @@ public sealed partial class AnalyzeFoldersPage : Page
         using var cancellation = new CancellationTokenSource();
         _operation = cancellation;
         SetBusy(true);
+        CancelButton.Focus(FocusState.Programmatic);
         ShowStatus(() => UiText.Get("Reanalyzing"));
         try
         {
@@ -267,7 +272,26 @@ public sealed partial class AnalyzeFoldersPage : Page
             ShowStatus(() => result.Error is null ? UiText.Get("ReanalysisDone") : UiText.Format("PluginError", result.Error));
         }
         catch (OperationCanceledException) { ShowSelection(); ShowStatus(() => UiText.Get("PluginCanceled")); }
-        finally { _operation = null; SetBusy(false); }
+        finally
+        {
+            _operation = null;
+            var returnFocus = CancelButton.FocusState != FocusState.Unfocused;
+            SetBusy(false);
+            if (returnFocus) FocusSelectedRow();
+        }
+    }
+
+    // The details are rebuilt after each action, so their buttons cannot keep the focus.
+    private void FocusSelectedRow()
+    {
+        if (ModuleList.SelectedItem is not { } selected)
+        {
+            Search.Focus(FocusState.Programmatic);
+            return;
+        }
+        ModuleList.ScrollIntoView(selected);
+        ModuleList.UpdateLayout(); // Creates the row if the table has just been filled again.
+        (ModuleList.ContainerFromItem(selected) as Control ?? ModuleList).Focus(FocusState.Programmatic);
     }
 }
 

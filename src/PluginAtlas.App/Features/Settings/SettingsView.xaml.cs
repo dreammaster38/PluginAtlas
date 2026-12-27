@@ -10,6 +10,7 @@ using System.Collections.ObjectModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using PluginAtlas.Features.AnalyzeFolders;
 using PluginAtlas.Localization;
 using Windows.Storage.Pickers;
@@ -24,6 +25,7 @@ public sealed partial class SettingsView : UserControl
     private Window? _hostWindow;
     private bool _updating;
     private bool _licenseOpen;
+    private bool _findingFolders;
     internal IReadOnlyList<string> ScanFolders => _scanFolders;
     internal event Action<Appearance>? AppearanceChanged;
     internal event Action<IReadOnlyList<string>>? ScanFoldersChanged;
@@ -123,7 +125,8 @@ public sealed partial class SettingsView : UserControl
 
     private async void FindFolders_Click(object sender, RoutedEventArgs e)
     {
-        FindFoldersButton.IsEnabled = false;
+        if (_findingFolders) return;
+        _findingFolders = true; // A disabled button would lose the focus.
         try
         {
             // Drives that are asleep can take a moment to answer.
@@ -143,7 +146,7 @@ public sealed partial class SettingsView : UserControl
         {
             FolderMessage.Text = UiText.Format("BrowseFailed", ex.Message);
         }
-        finally { FindFoldersButton.IsEnabled = true; }
+        finally { _findingFolders = false; }
     }
 
     private async void Browse_Click(object sender, RoutedEventArgs e)
@@ -165,9 +168,19 @@ public sealed partial class SettingsView : UserControl
         if (sender is not Button { DataContext: string path }) return;
         var remaining = _scanFolders.Where(folder => !string.Equals(folder, path, StringComparison.OrdinalIgnoreCase)).ToArray();
         if (!TrySave(_current with { ScanFolders = remaining }, FolderMessage)) return;
+        var index = _scanFolders.IndexOf(path);
         _scanFolders.Remove(path);
         ScanFoldersChanged?.Invoke(_scanFolders);
         FolderMessage.Text = UiText.Get("FolderRemoved");
+        FocusRemoveButton(Math.Min(index, _scanFolders.Count - 1));
+    }
+
+    // The button that was used disappears with its folder, so the focus moves to the next one.
+    private void FocusRemoveButton(int index)
+    {
+        ConfiguredFolders.UpdateLayout();
+        var next = index < 0 ? null : FocusManager.FindFirstFocusableElement(ConfiguredFolders.ContainerFromIndex(index)) as Control;
+        (next ?? FolderPath).Focus(FocusState.Programmatic);
     }
 
     private async void License_Click(object sender, RoutedEventArgs e)

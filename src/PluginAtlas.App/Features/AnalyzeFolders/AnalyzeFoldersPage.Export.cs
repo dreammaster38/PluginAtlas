@@ -20,10 +20,13 @@ namespace PluginAtlas.Features.AnalyzeFolders;
 
 public sealed partial class AnalyzeFoldersPage
 {
+    private bool _exporting;
+
     private async void Export_Click(object sender, RoutedEventArgs e)
     {
+        if (_exporting) return;
         var rows = VisibleRows.SelectMany(product => product.Installations).ToArray();
-        ExportButton.IsEnabled = false;
+        _exporting = true; // A disabled button would lose the focus.
         try
         {
             var picker = new FileSavePicker(XamlRoot.ContentIslandEnvironment.AppWindowId)
@@ -43,7 +46,7 @@ public sealed partial class AnalyzeFoldersPage
             ShowStatus(() => UiText.Format("ExportDone", rows.Length, file.Path));
         }
         catch (Exception ex) { ShowStatus(() => UiText.Format("ExportFailed", ex.Message)); }
-        finally { RefreshControls(); }
+        finally { _exporting = false; }
     }
 
     private StackPanel PathActions(string path)
