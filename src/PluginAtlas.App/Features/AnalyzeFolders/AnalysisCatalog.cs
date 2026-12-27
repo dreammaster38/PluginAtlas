@@ -15,6 +15,10 @@ public sealed class AnalysisCatalog
     private long _revision;
 
     public void Update(FolderAnalysisResult result) => _folders[AnalyzeFoldersHandler.NormalizeRoot(result.Root)] = (++_revision, result);
+    public IReadOnlyList<FolderAnalysisResult> Folders => _folders.Values.Select(folder => folder.Result).ToArray();
+    public IReadOnlyList<ModuleAnalysis> Modules => _folders.Values.OrderByDescending(folder => folder.Revision)
+        .SelectMany(folder => folder.Result.Modules)
+        .DistinctBy(module => module.Module.Path, StringComparer.OrdinalIgnoreCase).ToArray();
     public void Remove(string root) => _folders.Remove(AnalyzeFoldersHandler.NormalizeRoot(root));
 
     public void UpdateModule(ModuleAnalysis module)

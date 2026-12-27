@@ -18,7 +18,10 @@
     <Compile Include="../../src/PluginAtlas.App/Features/Settings/PreferencesStore.cs" Link="Features/Settings/PreferencesStore.cs" />
     <EmbeddedResource Include="../../src/PluginAtlas.App/Localization/Strings*.resx" Link="Localization/%(Filename)%(Extension)" />
     <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/ProductCatalog.cs" Link="Features/AnalyzeFolders/ProductCatalog.cs" />
-    <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/InstallationSize.cs" Link="Features/AnalyzeFolders/InstallationSize.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/InstallationSnapshot.cs" Link="Features/AnalyzeFolders/InstallationSnapshot.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/ExcelExport.cs" Link="Features/AnalyzeFolders/ExcelExport.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/ModuleChange.cs" Link="Features/AnalyzeFolders/ModuleChange.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/AnalysisStore.cs" Link="Features/AnalyzeFolders/AnalysisStore.cs" />
   </ItemGroup>
 </Project>
 

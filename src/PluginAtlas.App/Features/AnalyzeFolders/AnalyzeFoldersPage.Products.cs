@@ -34,6 +34,7 @@ public sealed partial class AnalyzeFoldersPage
             var card = new StackPanel { Spacing = 6 };
             card.Children.Add(DetailText($"{installation.Format} · {FormatSize(installation.SizeBytes)}", bold: true));
             card.Children.Add(DetailText(installation.ModulePath));
+            card.Children.Add(PathActions(installation.ModulePath));
             if (installation.SourceFolders.Length > 0)
                 card.Children.Add(DetailText(UiText.Format("SourcesDetail", installation.SourceFolders)));
             card.Children.Add(DetailText(installation.Details));

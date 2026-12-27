@@ -6,15 +6,20 @@
 //
 // See the "License" section in README.md for details.
 
+using System.Security.Cryptography;
+using System.Text;
+
 namespace PluginAtlas.Features.AnalyzeFolders;
 
-internal static class InstallationSize
+// The fingerprint changes when any file in the installation is added, removed, renamed, resized or rewritten.
+internal sealed record InstallationSnapshot(long SizeBytes, string Fingerprint)
 {
-    public static long? Read(string path, CancellationToken cancellationToken)
+    public static InstallationSnapshot? Read(string path, CancellationToken cancellationToken)
     {
         try
         {
             long total = 0;
+            var files = new List<string>();
             var pending = new Stack<string>();
             pending.Push(path);
             while (pending.TryPop(out var entry))
@@ -26,9 +31,16 @@ internal static class InstallationSize
                 {
                     foreach (var child in Directory.EnumerateFileSystemEntries(entry)) pending.Push(child);
                 }
-                else total += new FileInfo(entry).Length;
+                else
+                {
+                    var file = new FileInfo(entry);
+                    total += file.Length;
+                    files.Add($"{Path.GetRelativePath(path, entry)}|{file.Length}|{file.LastWriteTimeUtc.Ticks}");
+                }
             }
-            return total;
+            files.Sort(StringComparer.Ordinal);
+            var hash = SHA256.HashData(Encoding.UTF8.GetBytes(string.Join('\n', files)));
+            return new(total, Convert.ToHexString(hash));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

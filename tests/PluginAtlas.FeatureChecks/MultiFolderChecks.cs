@@ -102,7 +102,7 @@ internal static class MultiFolderChecks
             Directory.CreateDirectory(Path.Combine(sizeBundle, "Contents"));
             File.WriteAllBytes(Path.Combine(sizeBundle, "Contents", "data.bin"), new byte[197]);
             File.WriteAllBytes(Path.Combine(sizeBundle, "root.bin"), new byte[3]);
-            Check(InstallationSize.Read(sizeBundle, CancellationToken.None) == 200,
+            Check(InstallationSnapshot.Read(sizeBundle, CancellationToken.None)?.SizeBytes == 200,
                 "bundle size counts regular files recursively");
 
             File.Delete(Path.Combine(a, "Multi.vst3"));
@@ -117,6 +117,83 @@ internal static class MultiFolderChecks
             catalog.UpdateModule(new(new("Copy", "VST3", Path.Combine(b, "Copy.vst3")), [], "Synthetic rescan error"));
             Check(catalog.GetRows().Count == 3 && catalog.GetRows().Single(r => r.Name == "Copy").Status == "Fehler",
                 "manual module reinspection updates the shared table");
+
+            var stored = Path.Combine(root, "Stored");
+            var bundleData = Path.Combine(stored, "Bundle.vst3", "Contents", "x86_64-win");
+            Directory.CreateDirectory(bundleData);
+            File.Copy(fixture, Path.Combine(bundleData, "Bundle.vst3"));
+            File.Copy(fixture, Path.Combine(stored, "Single.vst3"));
+            File.WriteAllText(Path.Combine(stored, "Broken.vst3"), "not a plugin");
+            var storePath = Path.Combine(root, "state", "analysis.json");
+            var store = new AnalysisStore(storePath);
+            Check(store.Load() is null, "missing saved analysis starts empty");
+            var before = new AnalysisCatalog();
+            before.Update((await handler.HandleAsync(new([stored]))).Single());
+            store.Save(before.Folders.Append(new(Path.Combine(root, "Missing"), [], [], "Offline")));
+            var after = new AnalysisCatalog();
+            var saved = store.Load();
+            foreach (var folder in saved!.Folders) after.Update(folder);
+            string Describe(AnalysisCatalog source) => string.Join("\n", source.GetRows()
+                .Select(r => $"{r.RowKey}|{r.Name}|{r.Status}|{r.Details}|{r.SizeBytes}|{r.SourceFolders}"));
+            Check(saved.Folders.Count == 1 && after.GetRows().Count == 5 && Describe(after) == Describe(before),
+                "saved analysis restores the identical table and omits failed folders");
+
+            // Without a scanner every real inspection fails, so successful modules prove reuse.
+            var offline = new AnalyzeFoldersHandler(new InspectPluginHandler(Path.Combine(root, "missing.exe")));
+            async Task<string[]> Reinspected() => (await offline.HandleAsync(new([stored], after.Modules))).Single()
+                .Modules.Where(m => m.Error is not null).Select(m => m.Module.Name).ToArray();
+            Check((await Reinspected()).SequenceEqual(["Broken"]), "unchanged modules are reused and failed ones retried");
+            File.SetLastWriteTimeUtc(Path.Combine(stored, "Single.vst3"), DateTime.UtcNow.AddMinutes(1));
+            Check((await Reinspected()).SequenceEqual(["Broken", "Single"]), "rewritten module is inspected again");
+            File.WriteAllText(Path.Combine(bundleData, "extra.txt"), "");
+            Check((await Reinspected()).SequenceEqual(["Broken", "Bundle", "Single"]), "changed bundle content is inspected again");
+            File.Delete(Path.Combine(stored, "Single.vst3"));
+            Check((await offline.HandleAsync(new([stored], after.Modules))).Single().Modules.Count == 2,
+                "removed module does not return from the saved analysis");
+
+            File.Copy(fixture, Path.Combine(stored, "Added.vst3"));
+            var baseline = after.Folders.Single();
+            var rescanned = (await handler.HandleAsync(new([stored], after.Modules))).Single();
+            var changes = ModuleChange.Find(baseline, after.Modules, rescanned);
+            Check(changes.Select(c => $"{c.Kind} {c.Name}").Order().SequenceEqual(["Added Added", "Removed Single", "Updated Bundle"]),
+                "added, updated and removed modules are reported and unchanged ones are not");
+            Check(changes.Single(c => c.Kind == ModuleChangeKind.Removed) is { PreviousVersion: not null, Version: null } &&
+                changes.Single(c => c.Kind == ModuleChangeKind.Updated) is { PreviousVersion: not null, Version: not null },
+                "changes keep the versions before and after");
+            Check(ModuleChange.Find(rescanned, rescanned.Modules, rescanned).Count == 0 &&
+                ModuleChange.Find(null, [], rescanned).Count == 0 &&
+                ModuleChange.Find(baseline, after.Modules, new(stored, [], [], "Offline")).Count == 0,
+                "identical, first and failed analyses report no changes");
+            Check(ModuleChange.Find(new(stored, [], []), rescanned.Modules, rescanned).Count == 0,
+                "modules already known from an overlapping folder are not new");
+            store.Save([rescanned], changes);
+            Check(store.Load()!.Changes!.SequenceEqual(changes), "changes survive reloading");
+            foreach (var damaged in new[] { "{", "null", """{"version":1}""", """{"version":99,"analysis":{"savedAt":"2026-01-01T00:00:00Z","folders":[]}}""" })
+            {
+                File.WriteAllText(storePath, damaged);
+                Check(store.Load() is null, "unusable saved analysis is ignored: " + damaged);
+            }
+
+            var exportRows = new[] { "=1+1", "<Ä 插件 😀>\u0001" }.Select((name, index) => new PluginTableRow(
+                new(new("Module", "VST3", @"C:\VST3\A & B.vst3"), [], null, index == 0 ? 1572864 : null),
+                new("ID", name, "Vendor", "1.10", "Audio Module Class", ["Fx"]), [@"C:\VST3"])).ToArray();
+            using (var workbook = new MemoryStream())
+            {
+                ExcelExport.Write(workbook, exportRows);
+                using var archive = new System.IO.Compression.ZipArchive(workbook);
+                System.Xml.Linq.XDocument ReadPart(string name)
+                {
+                    using var part = archive.GetEntry(name)!.Open();
+                    return System.Xml.Linq.XDocument.Load(part);
+                }
+                foreach (var part in archive.Entries) ReadPart(part.FullName);
+                var cells = ReadPart("xl/worksheets/sheet1.xml").Descendants().Where(e => e.Name.LocalName == "c")
+                    .ToDictionary(e => e.Attribute("r")!.Value, e => (Type: e.Attribute("t")?.Value, e.Value));
+                Check(cells["A1"].Value == "Name" && cells["A2"] == ("inlineStr", "=1+1") && cells["A3"].Value == "<Ä 插件 😀>" &&
+                    cells["D2"] == ("inlineStr", "1.10"), "Excel export keeps names and versions as text");
+                Check(cells["F2"] == (null, "1.5") && !cells.ContainsKey("F3") && cells["G2"].Value == @"C:\VST3\A & B.vst3",
+                    "Excel export writes sizes as numbers and leaves unknown values empty");
+            }
 
             var failures = Path.Combine(root, "Failures");
             Directory.CreateDirectory(failures);

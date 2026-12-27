@@ -321,4 +321,55 @@
   <data name="Close" xml:space="preserve">
     <value>Cerrar</value>
   </data>
+  <data name="AnalysisRestored" xml:space="preserve">
+    <value>Análisis del {0:g} cargado. Vuelve a analizar para detectar cambios.</value>
+  </data>
+  <data name="SaveAnalysisFailed" xml:space="preserve">
+    <value>No se pudo guardar el análisis: {0}</value>
+  </data>
+  <data name="ChangesSummary" xml:space="preserve">
+    <value>Mostrar cambios – Nuevos: {0} · Modificados: {1} · Eliminados: {2}</value>
+  </data>
+  <data name="ChangesTitle" xml:space="preserve">
+    <value>Cambios del último análisis</value>
+  </data>
+  <data name="ChangesAdded" xml:space="preserve">
+    <value>Nuevos</value>
+  </data>
+  <data name="ChangesUpdated" xml:space="preserve">
+    <value>Modificados</value>
+  </data>
+  <data name="ChangesRemoved" xml:space="preserve">
+    <value>Eliminados</value>
+  </data>
+  <data name="Xaml.Export" xml:space="preserve">
+    <value>Exportar a Excel</value>
+  </data>
+  <data name="Xaml.ExportHint" xml:space="preserve">
+    <value>Exporta las entradas que se muestran en la tabla</value>
+  </data>
+  <data name="SizeColumn" xml:space="preserve">
+    <value>Tamaño (MiB)</value>
+  </data>
+  <data name="ClassIdColumn" xml:space="preserve">
+    <value>ID de clase</value>
+  </data>
+  <data name="ExportDone" xml:space="preserve">
+    <value>{0} filas exportadas a {1}</value>
+  </data>
+  <data name="ExportFailed" xml:space="preserve">
+    <value>Error al exportar: {0}</value>
+  </data>
+  <data name="ShowInExplorer" xml:space="preserve">
+    <value>Mostrar en el Explorador</value>
+  </data>
+  <data name="CopyPath" xml:space="preserve">
+    <value>Copiar ruta</value>
+  </data>
+  <data name="PathCopied" xml:space="preserve">
+    <value>Ruta copiada.</value>
+  </data>
+  <data name="PathMissing" xml:space="preserve">
+    <value>Esta ruta ya no existe: {0}</value>
+  </data>
 </root>

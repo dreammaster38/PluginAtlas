@@ -10,6 +10,7 @@ using PluginAtlas.Localization;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace PluginAtlas.Features.InspectPlugin;
 
@@ -20,6 +21,7 @@ public sealed record PluginClass(string ClassId, string Name, string Vendor, str
     internal PluginType Type => SubCategories.Contains("Instrument", StringComparer.OrdinalIgnoreCase)
         ? PluginType.Instrument : SubCategories.Contains("Fx", StringComparer.OrdinalIgnoreCase) ? PluginType.Effect : PluginType.Unknown;
 
+    [JsonIgnore]
     public string Kind => Type switch
     {
         PluginType.Instrument => UiText.Get("Instrument"),

@@ -23,6 +23,8 @@ public sealed partial class AnalyzeFoldersPage : Page
     private readonly AnalyzeFoldersHandler _handler = new();
     private readonly InspectPluginHandler _inspector = new();
     private readonly InstrumentInventory _instrumentInventory = InstrumentInventory.ForCurrentUser();
+    private readonly AnalysisStore _store = AnalysisStore.ForCurrentUser();
+    private readonly Dictionary<string, FolderAnalysisResult> _saved = new(StringComparer.OrdinalIgnoreCase);
     private IReadOnlyList<PluginProductRow> _rows = [];
     private CancellationTokenSource? _operation;
     private bool _ready;
@@ -38,6 +40,12 @@ public sealed partial class AnalyzeFoldersPage : Page
         DataContext = this;
         _ready = true;
         _links = _linkStore.Load();
+        if (_store.Load() is { Folders.Count: > 0 } saved)
+        {
+            foreach (var folder in saved.Folders) _saved[folder.Root] = folder;
+            Status.Text = UiText.Format("AnalysisRestored", saved.SavedAt.LocalDateTime);
+            ShowChanges(saved.Changes ?? []);
+        }
         InitializeTableColumns();
         ApplyFilter();
         Unloaded += (_, _) => _operation?.Cancel();
@@ -48,7 +56,8 @@ public sealed partial class AnalyzeFoldersPage : Page
     {
         var selected = FolderChoice.SelectedItem as FolderEntry;
         var configured = paths.ToHashSet(StringComparer.OrdinalIgnoreCase);
-        foreach (var removed in Folders.Where(folder => !configured.Contains(folder.Path)).ToArray())
+        var removedFolders = Folders.Where(folder => !configured.Contains(folder.Path)).ToArray();
+        foreach (var removed in removedFolders)
         {
             Folders.Remove(removed);
             _catalog.Remove(removed.Path);
@@ -56,10 +65,33 @@ public sealed partial class AnalyzeFoldersPage : Page
 
         var existing = Folders.Select(folder => folder.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var path in paths.Where(existing.Add))
-            Folders.Add(new FolderEntry(path));
+        {
+            var folder = new FolderEntry(path);
+            Folders.Add(folder);
+            if (!_saved.Remove(AnalyzeFoldersHandler.NormalizeRoot(path), out var result)) continue;
+            _catalog.Update(result);
+            folder.Status = Summarize(result);
+        }
+        if (removedFolders.Length > 0 && SaveAnalysis() is { } error) Warnings.Text = error;
 
         FolderChoice.SelectedItem = selected is not null && Folders.Contains(selected) ? selected : Folders.FirstOrDefault();
         RefreshRows();
+    }
+
+    private static string Summarize(FolderAnalysisResult result) => UiText.Format("FolderSummary",
+        result.Modules.Count, result.Modules.Count(module => module.Error is not null), result.Warnings.Count);
+
+    private string? SaveAnalysis()
+    {
+        try
+        {
+            _store.Save(_catalog.Folders, _changes);
+            return null;
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            return UiText.Format("SaveAnalysisFailed", error.Message);
+        }
     }
 
     private async void AnalyzeFolder_Click(object sender, RoutedEventArgs e)
@@ -80,6 +112,9 @@ public sealed partial class AnalyzeFoldersPage : Page
         var warnings = new List<string>();
         var completed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var failures = 0;
+        var previousFolders = _catalog.Folders.ToDictionary(result => result.Root, StringComparer.OrdinalIgnoreCase);
+        var previousModules = _catalog.Modules;
+        IReadOnlyList<ModuleChange> changes = [];
         foreach (var folder in folders) folder.Status = UiText.Get("Queued");
 
         void Accept(FolderAnalysisResult result)
@@ -88,9 +123,12 @@ public sealed partial class AnalyzeFoldersPage : Page
             var folder = folders.First(f => string.Equals(f.Path, result.Root, StringComparison.OrdinalIgnoreCase));
             if (!Folders.Contains(folder)) return;
             _catalog.Update(result);
-            var errors = result.Modules.Count(m => m.Error is not null);
+            changes = changes.Concat(ModuleChange.Find(previousFolders.GetValueOrDefault(result.Root), previousModules, result))
+                .DistinctBy(change => change.Path, StringComparer.OrdinalIgnoreCase).ToArray();
+            ShowChanges(changes);
             folder.Status = result.Error is not null ? UiText.Format("ErrorDetail", result.Error) :
-                UiText.Format("FolderSummary", result.Modules.Count, errors, result.Warnings.Count);
+                Summarize(result);
+            if (SaveAnalysis() is { } saveError) warnings.Add(saveError);
             if (result.Error is not null) { failures++; warnings.Add($"{result.Root}: {result.Error}"); }
             try { _instrumentInventory.Publish(result, Folders.Select(item => item.Path)); }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException)
@@ -113,7 +151,7 @@ public sealed partial class AnalyzeFoldersPage : Page
         });
         try
         {
-            var results = await _handler.HandleAsync(new(folders.Select(f => f.Path).ToArray()), progress, cancellation.Token);
+            var results = await _handler.HandleAsync(new(folders.Select(f => f.Path).ToArray(), previousModules), progress, cancellation.Token);
             foreach (var result in results) Accept(result);
             Status.Text = UiText.Format("BatchDone", completed.Count, failures);
         }
@@ -147,6 +185,7 @@ public sealed partial class AnalyzeFoldersPage : Page
     {
         AnalyzeFolderButton.IsEnabled = !_busy && FolderChoice.SelectedItem is FolderEntry;
         AnalyzeAllButton.IsEnabled = !_busy && Folders.Count > 0;
+        ExportButton.IsEnabled = !_busy && VisibleRows.Count > 0;
 
     }
 
@@ -176,6 +215,7 @@ public sealed partial class AnalyzeFoldersPage : Page
         }
         finally { _refreshing = false; }
         Summary.Text = UiText.Format("ResultsSummary", VisibleRows.Count, _rows.Count, _rows.SelectMany(r => r.Installations).Select(i => i.ModulePath).Distinct(StringComparer.OrdinalIgnoreCase).Count(), Folders.Count);
+        RefreshControls();
         ShowSelection();
     }
 
@@ -192,8 +232,11 @@ public sealed partial class AnalyzeFoldersPage : Page
         Status.Text = UiText.Get("Reanalyzing");
         try
         {
+            var snapshot = await Task.Run(() => InstallationSnapshot.Read(row.ModulePath, cancellation.Token), cancellation.Token);
             var result = await _inspector.HandleAsync(new(row.ModulePath), cancellation.Token);
-            _catalog.UpdateModule(new(new(Path.GetFileNameWithoutExtension(row.ModulePath), row.Format, row.ModulePath), result.Plugins, result.Error, row.SizeBytes));
+            _catalog.UpdateModule(new(new(Path.GetFileNameWithoutExtension(row.ModulePath), row.Format, row.ModulePath), result.Plugins, result.Error,
+                snapshot?.SizeBytes, snapshot?.Fingerprint));
+            if (SaveAnalysis() is { } saveError) Warnings.Text = saveError;
             RefreshRows();
             Status.Text = result.Error is null ? UiText.Get("ReanalysisDone") : UiText.Format("PluginError", result.Error);
         }

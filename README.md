@@ -29,7 +29,7 @@ The setup does not need administrator rights and installs to `%LocalAppData%\Plu
 
 **Updates:** At startup, the installed app looks for a newer release on GitHub and downloads it in the background. You can then restart right away from the bar at the top. Otherwise, the update is installed the next time you open the app.
 
-**Your data:** Settings and confirmed product matches are stored in `%LocalAppData%\PluginAtlas`. They are kept when you uninstall the app.
+**Your data:** Settings, analysis results and confirmed product matches are stored in `%LocalAppData%\PluginAtlas`. They are kept when you uninstall the app.
 
 ## Quick start
 
@@ -45,6 +45,8 @@ The setup does not need administrator rights and installs to `%LocalAppData%\Plu
 - Analyzes one folder with **Analyze** or every folder with **Analyze all**. Analyzing a single folder only replaces the results of that folder.
 - Counts each installation once, even if scan folders overlap.
 - Shows progress while it works. **Cancel** stops the analysis and keeps the folders that are already finished.
+- Saves the results, so the table is filled again when you next open the app.
+- Lists the plug-ins that are new, changed or removed since the previous analysis. Select **Show changes** below the table.
 - Skips junctions and links, and reports them along with folders it cannot access.
 
 ### Read VST3 metadata
@@ -52,7 +54,8 @@ The setup does not need administrator rights and installs to `%LocalAppData%\Plu
 - Reads name, vendor, version, class ID and subcategories from each VST3 plug-in and marks it as an instrument or effect.
 - Lists each plug-in separately if one file contains several.
 - Checks each plug-in file in a separate process. If a plug-in crashes, or does not respond within 15 seconds, the error appears in the table and the analysis continues with the next one.
-- Checks a single plug-in again with **Analyze VST3**, for example after an update.
+- Reuses the saved result when the files of a plug-in have not changed. Plug-ins that failed are tried again.
+- Checks a single plug-in again with **Analyze VST3**, even if its files have not changed.
 
 The scanner only asks a plug-in what it contains. It does not create a plug-in instance or process audio.
 
@@ -61,10 +64,11 @@ The scanner only asks a plug-in what it contains. It does not create a plug-in i
 - Searches by name, vendor, type or path.
 - Shows all formats, only VST3 or only AAX.
 - Filters and sorts every column: name, format, vendor, version, type, scan folders, file path and status.
+- Exports the entries shown in the table to an Excel file (`.xlsx`) with **Export to Excel**. The file has one row for each plug-in in each installation.
 
 ### See the details
 
-Select an entry to see its installations with size, path and scan folder, together with the metadata of the plug-in. If a VST3 bundle includes a preview image, it is shown as well.
+Select an entry to see its installations with size, path and scan folder, together with the metadata of the plug-in. If a VST3 bundle includes a preview image, it is shown as well. You can show an installation in Explorer or copy its path.
 
 ### Match VST3 and AAX versions
 
@@ -96,7 +100,7 @@ Both apps have their own setup and can be used separately. Without Plugin Atlas,
 
 - AAX plug-ins are found, but their vendor, version and type are not read.
 - VST2 plug-ins are not detected.
-- The table is empty after a restart until you run a new analysis. Scan folders and confirmed matches are kept.
+- After a restart, the table shows the last analysis. Changes made since then appear only after a new analysis.
 - Plugin Atlas does not disable, move or uninstall plug-ins.
 - Only x64 plug-ins are supported. ARM64 and x86 are not.
 - Running the scanner in a separate process protects the app from crashes. It is not a security sandbox: loading a plug-in runs that plug-in's code.

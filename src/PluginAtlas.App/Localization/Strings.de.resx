@@ -321,4 +321,55 @@
   <data name="Close" xml:space="preserve">
     <value>Schließen</value>
   </data>
+  <data name="AnalysisRestored" xml:space="preserve">
+    <value>Analyse vom {0:g} geladen. Für Änderungen erneut analysieren.</value>
+  </data>
+  <data name="SaveAnalysisFailed" xml:space="preserve">
+    <value>Die Analyse konnte nicht gespeichert werden: {0}</value>
+  </data>
+  <data name="ChangesSummary" xml:space="preserve">
+    <value>Änderungen anzeigen – Neu: {0} · Geändert: {1} · Entfernt: {2}</value>
+  </data>
+  <data name="ChangesTitle" xml:space="preserve">
+    <value>Änderungen der letzten Analyse</value>
+  </data>
+  <data name="ChangesAdded" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="ChangesUpdated" xml:space="preserve">
+    <value>Geändert</value>
+  </data>
+  <data name="ChangesRemoved" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="Xaml.Export" xml:space="preserve">
+    <value>Nach Excel exportieren</value>
+  </data>
+  <data name="Xaml.ExportHint" xml:space="preserve">
+    <value>Exportiert die gerade angezeigten Einträge der Tabelle</value>
+  </data>
+  <data name="SizeColumn" xml:space="preserve">
+    <value>Größe (MiB)</value>
+  </data>
+  <data name="ClassIdColumn" xml:space="preserve">
+    <value>Klassen-ID</value>
+  </data>
+  <data name="ExportDone" xml:space="preserve">
+    <value>{0} Zeilen exportiert nach {1}</value>
+  </data>
+  <data name="ExportFailed" xml:space="preserve">
+    <value>Der Export ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="ShowInExplorer" xml:space="preserve">
+    <value>Im Explorer zeigen</value>
+  </data>
+  <data name="CopyPath" xml:space="preserve">
+    <value>Pfad kopieren</value>
+  </data>
+  <data name="PathCopied" xml:space="preserve">
+    <value>Pfad kopiert.</value>
+  </data>
+  <data name="PathMissing" xml:space="preserve">
+    <value>Dieser Pfad existiert nicht mehr: {0}</value>
+  </data>
 </root>
