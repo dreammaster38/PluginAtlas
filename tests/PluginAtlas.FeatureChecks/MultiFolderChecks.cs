@@ -70,6 +70,10 @@ internal static class MultiFolderChecks
                 Check(folders.Length == 3 && folders.SelectMany(folder => folder.GetProperty("instruments").EnumerateArray())
                     .All(plugin => plugin.GetProperty("name").GetString() == "Test Synth Ä"),
                     "the shared inventory retains analyzed roots and publishes only VST3 instruments");
+                var effects = folders.SelectMany(folder => folder.GetProperty("effects").EnumerateArray())
+                    .Select(plugin => plugin.GetProperty("name").GetString()).ToArray();
+                Check(effects.Length == folders.Sum(folder => folder.GetProperty("instruments").GetArrayLength())
+                    && !effects.Contains("Test Synth Ä"), "the shared inventory lists the effects separately");
             }
 
             var catalog = new AnalysisCatalog();

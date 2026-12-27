@@ -25,11 +25,12 @@ internal sealed class InstrumentInventory(string path)
         var configured = configuredFolders.ToHashSet(StringComparer.OrdinalIgnoreCase);
         var roots = Read().Where(folder => configured.Contains(folder.Root)
             && !string.Equals(folder.Root, result.Root, StringComparison.OrdinalIgnoreCase)).ToList();
-        var instruments = result.Modules.Where(module => module.Error is null && module.Module.Format == "VST3")
-            .SelectMany(module => module.Plugins.Where(plugin => plugin.Type == PluginType.Instrument)
+        Entry[] Entries(PluginType type) => result.Modules.Where(module => module.Error is null && module.Module.Format == "VST3")
+            .SelectMany(module => module.Plugins.Where(plugin => plugin.Type == type)
                 .Select(plugin => new Entry(plugin.ClassId, plugin.Name, plugin.Vendor, plugin.Version, module.Module.Path)))
             .ToArray();
-        roots.Add(new(result.Root, instruments));
+        // Older versions of Composer Atlas treat every entry of "instruments" as an instrument, so effects have a list of their own.
+        roots.Add(new(result.Root, Entries(PluginType.Instrument), Entries(PluginType.Effect)));
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
@@ -54,6 +55,6 @@ internal sealed class InstrumentInventory(string path)
     }
 
     private sealed record Document(int ProtocolVersion, Folder[] Folders);
-    private sealed record Folder(string Root, Entry[] Instruments);
+    private sealed record Folder(string Root, Entry[] Instruments, Entry[]? Effects = null);
     private sealed record Entry(string ClassId, string Name, string Vendor, string Version, string ModulePath);
 }
