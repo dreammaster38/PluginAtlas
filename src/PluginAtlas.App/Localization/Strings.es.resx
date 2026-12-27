@@ -372,4 +372,17 @@
   <data name="PathMissing" xml:space="preserve">
     <value>Esta ruta ya no existe: {0}</value>
   </data>
+  <data name="Xaml.FindFolders" xml:space="preserve">
+    <value>Buscar carpetas estándar</value>
+  </data>
+  <data name="Xaml.FindFoldersHint" xml:space="preserve">
+    <value>Busca las carpetas estándar de VST3 y AAX en todas las unidades fijas</value>
+  </data>
+  <data name="FoldersFound" xml:space="preserve">
+    <value>Añadidas a la lista de análisis:
+{0}</value>
+  </data>
+  <data name="NoFoldersFound" xml:space="preserve">
+    <value>No se encontraron más carpetas estándar.</value>
+  </data>
 </root>

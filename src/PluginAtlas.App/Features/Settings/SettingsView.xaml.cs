@@ -104,6 +104,31 @@ public sealed partial class SettingsView : UserControl
         FolderMessage.Text = UiText.Get("FolderAdded");
     }
 
+    private async void FindFolders_Click(object sender, RoutedEventArgs e)
+    {
+        FindFoldersButton.IsEnabled = false;
+        try
+        {
+            // Drives that are asleep can take a moment to answer.
+            var found = await Task.Run(PreferencesStore.DefaultScanFolders);
+            var added = found.Except(_scanFolders, StringComparer.OrdinalIgnoreCase).ToArray();
+            if (added.Length == 0)
+            {
+                FolderMessage.Text = UiText.Get("NoFoldersFound");
+                return;
+            }
+            if (!TrySave(_current with { ScanFolders = [.. _scanFolders, .. added] }, FolderMessage)) return;
+            foreach (var path in added) _scanFolders.Add(path);
+            ScanFoldersChanged?.Invoke(_scanFolders);
+            FolderMessage.Text = UiText.Format("FoldersFound", string.Join("\n", added));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            FolderMessage.Text = UiText.Format("BrowseFailed", ex.Message);
+        }
+        finally { FindFoldersButton.IsEnabled = true; }
+    }
+
     private async void Browse_Click(object sender, RoutedEventArgs e)
     {
         if (_hostWindow is null) return;

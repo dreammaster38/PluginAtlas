@@ -372,4 +372,17 @@
   <data name="PathMissing" xml:space="preserve">
     <value>This path no longer exists: {0}</value>
   </data>
+  <data name="Xaml.FindFolders" xml:space="preserve">
+    <value>Find standard folders</value>
+  </data>
+  <data name="Xaml.FindFoldersHint" xml:space="preserve">
+    <value>Searches all fixed drives for the standard VST3 and AAX folders</value>
+  </data>
+  <data name="FoldersFound" xml:space="preserve">
+    <value>Added to the scan list:
+{0}</value>
+  </data>
+  <data name="NoFoldersFound" xml:space="preserve">
+    <value>No further standard folders found.</value>
+  </data>
 </root>

@@ -33,7 +33,7 @@ The setup does not need administrator rights and installs to `%LocalAppData%\Plu
 
 ## Quick start
 
-1. Open **Settings** and check the scan folders. The standard VST3 and AAX folders are already listed.
+1. Open **Settings** and check the scan folders. The standard VST3 and AAX folders of all fixed drives are already listed.
 2. Go back to the library and select **Analyze all**.
 3. Search, filter or sort the table, then select an entry to see its details.
 
@@ -79,6 +79,7 @@ Many products are installed as both VST3 and AAX. Plugin Atlas suggests possible
 ### Settings
 
 - Add or remove scan folders. Removing a folder from the list does not delete any files.
+- **Find standard folders** adds the standard VST3 and AAX folders of all fixed drives that are missing from the list.
 - Use the app in English, German, French or Spanish, or follow the Windows language. A new language takes effect after a restart.
 - Choose a light or dark appearance, or follow Windows.
 

@@ -52,6 +52,23 @@ try
 }
 finally { File.Delete(settingsPath); }
 
+var drives = Directory.CreateTempSubdirectory("PluginAtlasDrives");
+try
+{
+    var first = Path.Combine(drives.FullName, "First");
+    var second = Path.Combine(drives.FullName, "Second");
+    var vst3 = Directory.CreateDirectory(Path.Combine(first, "Program Files", "Common Files", "VST3")).FullName;
+    var aax = Directory.CreateDirectory(Path.Combine(second, "Program Files", "Common Files", "Avid", "Audio", "Plug-Ins")).FullName;
+    Directory.CreateDirectory(Path.Combine(second, "Program Files (x86)", "Common Files", "VST3"));
+    if (!PreferencesStore.StandardFolders([first, second, Path.Combine(drives.FullName, "Missing")]).SequenceEqual([vst3, aax]))
+        throw new Exception("Standard folders on other drives were not found");
+    var defaults = PreferencesStore.DefaultScanFolders();
+    if (defaults.Distinct(StringComparer.OrdinalIgnoreCase).Count() != defaults.Length || !defaults.All(Directory.Exists))
+        throw new Exception("Default folders must exist and be unique");
+    Console.WriteLine("PASS: standard folders on every drive");
+}
+finally { drives.Delete(recursive: true); }
+
 if (args.Length != 1) throw new ArgumentException("Supply the native Release build directory.");
 var native = Path.GetFullPath(args[0]);
 var fixture = Path.Combine(native, "MetadataFixture.vst3");

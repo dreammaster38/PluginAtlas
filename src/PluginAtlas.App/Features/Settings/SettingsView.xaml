@@ -38,6 +38,8 @@
                 <Button x:Name="BrowseButton" Grid.Column="1" Content="{StaticResource Xaml.Browse}" Click="Browse_Click" />
                 <Button x:Name="AddFolderButton" Grid.Column="2" Content="{StaticResource Xaml.Add}" Click="AddFolder_Click" />
             </Grid>
+            <Button x:Name="FindFoldersButton" Content="{StaticResource Xaml.FindFolders}" Click="FindFolders_Click"
+                    ToolTipService.ToolTip="{StaticResource Xaml.FindFoldersHint}" />
             <ItemsControl x:Name="ConfiguredFolders" AutomationProperties.Name="{StaticResource Xaml.ScanFolders}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>

@@ -372,4 +372,17 @@
   <data name="PathMissing" xml:space="preserve">
     <value>Ce chemin n’existe plus : {0}</value>
   </data>
+  <data name="Xaml.FindFolders" xml:space="preserve">
+    <value>Rechercher les dossiers standard</value>
+  </data>
+  <data name="Xaml.FindFoldersHint" xml:space="preserve">
+    <value>Recherche les dossiers VST3 et AAX standard sur tous les disques fixes</value>
+  </data>
+  <data name="FoldersFound" xml:space="preserve">
+    <value>Ajoutés à la liste d’analyse :
+{0}</value>
+  </data>
+  <data name="NoFoldersFound" xml:space="preserve">
+    <value>Aucun autre dossier standard trouvé.</value>
+  </data>
 </root>

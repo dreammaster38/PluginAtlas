@@ -20,21 +20,31 @@ internal sealed class PreferencesStore(string path)
 
     public static IReadOnlyList<string?> Languages { get; } = new string?[] { null, "de", "en", "fr", "es" };
 
+    // The VST3 and AAX standard folders of this computer, including the same folders on other fixed drives.
     internal static string[] DefaultScanFolders()
     {
-        var commonFiles = Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFiles);
-        var commonFilesX86 = Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFilesX86);
-        var candidates = new[]
-        {
-            (BasePath: commonFiles, RelativePath: "VST3"),
-            (BasePath: commonFiles, RelativePath: @"Avid\Audio\Plug-Ins"),
-            (BasePath: commonFilesX86, RelativePath: @"Avid\Audio\Plug-Ins")
-        };
-        return candidates.Where(candidate => !string.IsNullOrEmpty(candidate.BasePath))
-            .Select(candidate => Path.Combine(candidate.BasePath, candidate.RelativePath))
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .Where(Directory.Exists)
-            .ToArray();
+        var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string[] known =
+        [
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFiles), "VST3"),
+            Path.Combine(local, "Programs", "Common", "VST3")
+        ];
+        var drives = DriveInfo.GetDrives().Where(drive => drive.DriveType == DriveType.Fixed && drive.IsReady)
+            .Select(drive => drive.Name);
+        return known.Where(Directory.Exists).Concat(StandardFolders(drives))
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+
+    internal static IEnumerable<string> StandardFolders(IEnumerable<string> drives)
+    {
+        // Only x64 VST3 plug-ins are supported, so the x86 VST3 folder is left out.
+        string[] folders =
+        [
+            @"Program Files\Common Files\VST3",
+            @"Program Files\Common Files\Avid\Audio\Plug-Ins",
+            @"Program Files (x86)\Common Files\Avid\Audio\Plug-Ins"
+        ];
+        return drives.SelectMany(drive => folders.Select(folder => Path.Combine(drive, folder))).Where(Directory.Exists);
     }
 
     public Preferences Load()

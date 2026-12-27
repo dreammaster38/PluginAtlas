@@ -372,4 +372,17 @@
   <data name="PathMissing" xml:space="preserve">
     <value>Dieser Pfad existiert nicht mehr: {0}</value>
   </data>
+  <data name="Xaml.FindFolders" xml:space="preserve">
+    <value>Standardordner suchen</value>
+  </data>
+  <data name="Xaml.FindFoldersHint" xml:space="preserve">
+    <value>Sucht auf allen festen Laufwerken nach den Standardordnern für VST3 und AAX</value>
+  </data>
+  <data name="FoldersFound" xml:space="preserve">
+    <value>Zur Scan-Liste hinzugefügt:
+{0}</value>
+  </data>
+  <data name="NoFoldersFound" xml:space="preserve">
+    <value>Keine weiteren Standardordner gefunden.</value>
+  </data>
 </root>
