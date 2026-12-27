@@ -98,6 +98,10 @@ Close Pro Tools first. Windows asks for administrator rights if the folder is pr
 
 ![Settings with language, appearance and scan folders](docs/images/settings.png)
 
+### Keyboard and screen readers
+
+Plugin Atlas is designed to work with the keyboard and screen readers: plug-ins are read with their name, format and other details, results are announced, and the keyboard focus stays in a useful place after an action.
+
 ## Working with Composer Atlas
 
 [Composer Atlas](https://github.com/dreammaster38/ComposerAtlas) creates reusable templates for Cubase Pro. Plugin Atlas tells it which VST3 instruments and effects are installed:
