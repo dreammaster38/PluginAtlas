@@ -89,9 +89,15 @@ Many products are installed as both VST3 and AAX. Plugin Atlas suggests possible
 
 [Composer Atlas](https://github.com/dreammaster38/ComposerAtlas) creates reusable templates for Cubase Pro. Plugin Atlas tells it which VST3 instruments and effects are installed:
 
-1. Analyze your folders in Plugin Atlas. It saves the VST3 instruments it finds to `%LocalAppData%\PluginAtlas\instrument-inventory.json`.
-2. Switch to Composer Atlas. The instruments appear there in **Quick pick** and in the patch library under **Plugin Atlas · VST3**.
-3. Run the analysis again after you install or remove instruments.
+1. Analyze your folders in Plugin Atlas. It saves the VST3 instruments and effects it finds to `%LocalAppData%\PluginAtlas\instrument-inventory.json`.
+2. Switch to Composer Atlas. The instruments appear there in **Quick pick** and in the patch library under **Plugin Atlas · VST3**. The effects appear under **Routing → Insert effects…**.
+3. Run the analysis again after you install or remove plug-ins.
+
+Version 1.1.0 and earlier passed on instruments only. After updating, analyze your folders once so that the effects appear in Composer Atlas.
+
+![Plugin Atlas table filtered to effects, with the details of the selected effect](docs/images/effects.png)
+
+![Composer Atlas dialog for adding the effects found by Plugin Atlas to a track](docs/images/composer-atlas-effects.png)
 
 Both apps have their own setup and can be used separately. Without Plugin Atlas, Composer Atlas still offers the libraries it supports directly, but not your other VST3 instruments. AAX plug-ins are not passed on.
 
