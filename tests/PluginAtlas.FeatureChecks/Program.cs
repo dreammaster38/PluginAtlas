@@ -110,6 +110,7 @@ try
         "bundle boundaries, upper-case extension, AAX discovery and DLL exclusion");
     try { new ScanLibraryHandler().Handle(new(Path.Combine(root, "missing"))); throw new Exception("Missing directory accepted"); }
     catch (DirectoryNotFoundException) { Console.WriteLine("PASS: missing scan directory"); }
+    await ShelveAaxPluginsChecks.RunAsync();
     await MultiFolderChecks.RunAsync(scanner, fixture, crash, hang);
     var inspector = new InspectPluginHandler(scanner);
     var result = await inspector.HandleAsync(new(fixture));

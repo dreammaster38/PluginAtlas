@@ -382,4 +382,82 @@
   <data name="NoFoldersFound" xml:space="preserve">
     <value>Keine weiteren Standardordner gefunden.</value>
   </data>
+  <data name="Xaml.ManageAax" xml:space="preserve">
+    <value>AAX</value>
+  </data>
+  <data name="Xaml.ManageAaxHint" xml:space="preserve">
+    <value>AAX-Plugins auslagern oder wiederherstellen</value>
+  </data>
+  <data name="Xaml.ShelveAax" xml:space="preserve">
+    <value>AAX auslagern …</value>
+  </data>
+  <data name="Xaml.RestoreAax" xml:space="preserve">
+    <value>Ausgelagerte AAX wiederherstellen …</value>
+  </data>
+  <data name="ShelveTitle" xml:space="preserve">
+    <value>AAX-Plugins auslagern</value>
+  </data>
+  <data name="RestoreTitle" xml:space="preserve">
+    <value>AAX-Plugins wiederherstellen</value>
+  </data>
+  <data name="ShelveExplanation" xml:space="preserve">
+    <value>Pro Tools lädt ausgelagerte Plugins nicht mehr. Sie werden in den Ordner „Plug-Ins (Unused)“ neben „Plug-Ins“ verschoben und lassen sich jederzeit wiederherstellen. Speicherplatz wird dadurch nicht frei. Schließe zuerst Pro Tools. Windows fragt eventuell nach Administratorrechten.</value>
+  </data>
+  <data name="RestoreExplanation" xml:space="preserve">
+    <value>Die ausgewählten Plugins werden an ihren ursprünglichen Ort in „Plug-Ins“ zurückverschoben. Schließe zuerst Pro Tools. Windows fragt eventuell nach Administratorrechten.</value>
+  </data>
+  <data name="ShelveNone" xml:space="preserve">
+    <value>Die Tabelle zeigt keine AAX-Plugins in einem Ordner „Plug-Ins“. Analysiere deine Ordner oder ändere den Filter.</value>
+  </data>
+  <data name="RestoreNone" xml:space="preserve">
+    <value>Keine ausgelagerten AAX-Plugins gefunden.</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Alle auswählen</value>
+  </data>
+  <data name="ShelveAction" xml:space="preserve">
+    <value>Auslagern ({0})</value>
+  </data>
+  <data name="RestoreAction" xml:space="preserve">
+    <value>Wiederherstellen ({0})</value>
+  </data>
+  <data name="ShelveWarning" xml:space="preserve">
+    <value>Ausgewählt ohne bestätigte VST3-Version: {0}</value>
+  </data>
+  <data name="Vst3Linked" xml:space="preserve">
+    <value>VST3-Version bestätigt</value>
+  </data>
+  <data name="Vst3Suggested" xml:space="preserve">
+    <value>Mögliche VST3-Version, nicht bestätigt</value>
+  </data>
+  <data name="Vst3Missing" xml:space="preserve">
+    <value>Keine VST3-Version gefunden</value>
+  </data>
+  <data name="ShelveDone" xml:space="preserve">
+    <value>AAX-Plugins ausgelagert: {0}, fehlgeschlagen: {1}</value>
+  </data>
+  <data name="RestoreDone" xml:space="preserve">
+    <value>AAX-Plugins wiederhergestellt: {0}, fehlgeschlagen: {1}</value>
+  </data>
+  <data name="MoveError" xml:space="preserve">
+    <value>Verschieben fehlgeschlagen: {0}</value>
+  </data>
+  <data name="MoveFailedTitle" xml:space="preserve">
+    <value>Einige Plugins wurden nicht verschoben</value>
+  </data>
+  <data name="MoveTargetExists" xml:space="preserve">
+    <value>Der Zielordner enthält dieses Plugin bereits. Entferne zuerst eine der beiden Versionen im Explorer.</value>
+  </data>
+  <data name="MoveMissing" xml:space="preserve">
+    <value>Das Plugin ist an diesem Ort nicht mehr vorhanden.</value>
+  </data>
+  <data name="MoveUnsupported" xml:space="preserve">
+    <value>Plugins hinter Verknüpfungen oder außerhalb eines Ordners „Plug-Ins“ werden nicht verschoben.</value>
+  </data>
+  <data name="MoveDenied" xml:space="preserve">
+    <value>Der Zugriff wurde verweigert. Schließe Pro Tools und andere Programme, die das Plugin verwenden, und versuche es erneut.</value>
+  </data>
+  <data name="MoveDeclined" xml:space="preserve">
+    <value>Administratorrechte wurden nicht erteilt.</value>
+  </data>
 </root>

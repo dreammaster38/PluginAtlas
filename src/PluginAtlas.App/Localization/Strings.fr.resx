@@ -382,4 +382,82 @@
   <data name="NoFoldersFound" xml:space="preserve">
     <value>Aucun autre dossier standard trouvé.</value>
   </data>
+  <data name="Xaml.ManageAax" xml:space="preserve">
+    <value>AAX</value>
+  </data>
+  <data name="Xaml.ManageAaxHint" xml:space="preserve">
+    <value>Mettre de côté ou restaurer des plug-ins AAX</value>
+  </data>
+  <data name="Xaml.ShelveAax" xml:space="preserve">
+    <value>Mettre AAX de côté…</value>
+  </data>
+  <data name="Xaml.RestoreAax" xml:space="preserve">
+    <value>Restaurer les AAX mis de côté…</value>
+  </data>
+  <data name="ShelveTitle" xml:space="preserve">
+    <value>Mettre des plug-ins AAX de côté</value>
+  </data>
+  <data name="RestoreTitle" xml:space="preserve">
+    <value>Restaurer des plug-ins AAX</value>
+  </data>
+  <data name="ShelveExplanation" xml:space="preserve">
+    <value>Pro Tools ne charge plus les plug-ins mis de côté. Ils sont déplacés dans le dossier « Plug-Ins (Unused) », à côté de « Plug-Ins », et peuvent être restaurés à tout moment. Cela ne libère pas d’espace disque. Fermez d’abord Pro Tools. Windows peut demander des droits d’administrateur.</value>
+  </data>
+  <data name="RestoreExplanation" xml:space="preserve">
+    <value>Les plug-ins sélectionnés sont remis à leur emplacement d’origine dans « Plug-Ins ». Fermez d’abord Pro Tools. Windows peut demander des droits d’administrateur.</value>
+  </data>
+  <data name="ShelveNone" xml:space="preserve">
+    <value>Le tableau n’affiche aucun plug-in AAX dans un dossier « Plug-Ins ». Analysez vos dossiers ou modifiez le filtre.</value>
+  </data>
+  <data name="RestoreNone" xml:space="preserve">
+    <value>Aucun plug-in AAX mis de côté trouvé.</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Tout sélectionner</value>
+  </data>
+  <data name="ShelveAction" xml:space="preserve">
+    <value>Mettre de côté ({0})</value>
+  </data>
+  <data name="RestoreAction" xml:space="preserve">
+    <value>Restaurer ({0})</value>
+  </data>
+  <data name="ShelveWarning" xml:space="preserve">
+    <value>Sélectionnés sans version VST3 confirmée : {0}</value>
+  </data>
+  <data name="Vst3Linked" xml:space="preserve">
+    <value>Version VST3 confirmée</value>
+  </data>
+  <data name="Vst3Suggested" xml:space="preserve">
+    <value>Version VST3 possible, non confirmée</value>
+  </data>
+  <data name="Vst3Missing" xml:space="preserve">
+    <value>Aucune version VST3 trouvée</value>
+  </data>
+  <data name="ShelveDone" xml:space="preserve">
+    <value>Plug-ins AAX mis de côté : {0}, échecs : {1}</value>
+  </data>
+  <data name="RestoreDone" xml:space="preserve">
+    <value>Plug-ins AAX restaurés : {0}, échecs : {1}</value>
+  </data>
+  <data name="MoveError" xml:space="preserve">
+    <value>Échec du déplacement : {0}</value>
+  </data>
+  <data name="MoveFailedTitle" xml:space="preserve">
+    <value>Certains plug-ins n’ont pas été déplacés</value>
+  </data>
+  <data name="MoveTargetExists" xml:space="preserve">
+    <value>Le dossier cible contient déjà ce plug-in. Supprimez d’abord l’une des deux versions dans l’Explorateur.</value>
+  </data>
+  <data name="MoveMissing" xml:space="preserve">
+    <value>Le plug-in n’existe plus à cet emplacement.</value>
+  </data>
+  <data name="MoveUnsupported" xml:space="preserve">
+    <value>Les plug-ins situés derrière un lien ou hors d’un dossier « Plug-Ins » ne sont pas déplacés.</value>
+  </data>
+  <data name="MoveDenied" xml:space="preserve">
+    <value>L’accès a été refusé. Fermez Pro Tools et les autres programmes qui utilisent le plug-in, puis réessayez.</value>
+  </data>
+  <data name="MoveDeclined" xml:space="preserve">
+    <value>Les droits d’administrateur n’ont pas été accordés.</value>
+  </data>
 </root>

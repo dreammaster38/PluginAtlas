@@ -76,6 +76,17 @@ Many products are installed as both VST3 and AAX. Plugin Atlas suggests possible
 
 ![Details of a VST3 instrument with a suggested AAX match](docs/images/matching.png)
 
+### Shelve AAX plug-ins
+
+If you no longer need the AAX version of a plug-in, you can take it out of Pro Tools without uninstalling anything.
+
+- **AAX → Shelve AAX…** lists the AAX plug-ins shown in the table. Select the ones you want to shelve. The list shows which of them have a confirmed VST3 match. You can also shelve a single plug-in from its details.
+- Shelved plug-ins are moved from `Plug-Ins` to the folder `Plug-Ins (Unused)` next to it. Pro Tools does not load them from there. Nothing is deleted, so this does not free up disk space.
+- **AAX → Restore shelved AAX…** moves them back to their original location. It also finds plug-ins that were already in `Plug-Ins (Unused)`.
+- Existing plug-ins are never overwritten.
+
+Close Pro Tools first. Windows asks for administrator rights if the folder is protected, which is the case for the standard folder. An installer or update can put a shelved plug-in back into `Plug-Ins`.
+
 ### Settings
 
 - Add or remove scan folders. Removing a folder from the list does not delete any files.
@@ -108,7 +119,7 @@ Both apps have their own setup and can be used separately. Without Plugin Atlas,
 - AAX plug-ins are found, but their vendor, version and type are not read.
 - VST2 plug-ins are not detected.
 - After a restart, the table shows the last analysis. Changes made since then appear only after a new analysis.
-- Plugin Atlas does not disable, move or uninstall plug-ins.
+- Plugin Atlas does not delete or uninstall plug-ins. Only AAX plug-ins can be shelved, and only from a folder named `Plug-Ins`.
 - Only x64 plug-ins are supported. ARM64 and x86 are not.
 - Running the scanner in a separate process protects the app from crashes. It is not a security sandbox: loading a plug-in runs that plug-in's code.
 
@@ -178,6 +189,7 @@ src/PluginAtlas.App/
     AnalyzeFolders/           Library page, analysis workflow and combined results
     ScanLibrary/              Finds plug-in files and bundles
     InspectPlugin/            Runs the scanner and reads its results
+    ShelveAaxPlugins/         Moves AAX plug-ins out of Pro Tools and back
     Settings/                 Language, appearance and scan folders
     UpdateApp/                Checks for and installs app updates
 native/

@@ -45,14 +45,23 @@
             </Grid>
         </ContentControl>
         <Grid Grid.Row="2" ColumnSpacing="12">
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="150" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="150" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <TextBox x:Name="Search" PlaceholderText="{Binding [SearchPlaceholder], Source={StaticResource Text}}" TextChanged="Filter_Changed" AutomationProperties.Name="{Binding [Search], Source={StaticResource Text}}" />
             <ComboBox x:Name="FormatFilter" Grid.Column="1" HorizontalAlignment="Stretch" SelectionChanged="Format_Changed" AutomationProperties.Name="{Binding [FormatFilter], Source={StaticResource Text}}">
                 <x:String>VST3</x:String><x:String>AAX</x:String>
             </ComboBox>
             <Button x:Name="ExportButton" Grid.Column="2" Content="{Binding [Export], Source={StaticResource Text}}" IsEnabled="False" Click="Export_Click"
                     ToolTipService.ToolTip="{Binding [ExportHint], Source={StaticResource Text}}" />
-            <Button x:Name="CancelButton" Grid.Column="3" Content="{Binding [Cancel], Source={StaticResource Text}}" IsEnabled="False" Click="Cancel_Click" />
+            <DropDownButton x:Name="AaxButton" Grid.Column="3" Content="{Binding [ManageAax], Source={StaticResource Text}}"
+                            ToolTipService.ToolTip="{Binding [ManageAaxHint], Source={StaticResource Text}}">
+                <DropDownButton.Flyout>
+                    <MenuFlyout>
+                        <MenuFlyoutItem x:Name="ShelveItem" Text="{Binding [ShelveAax], Source={StaticResource Text}}" Click="Shelve_Click" />
+                        <MenuFlyoutItem x:Name="RestoreItem" Text="{Binding [RestoreAax], Source={StaticResource Text}}" Click="Restore_Click" />
+                    </MenuFlyout>
+                </DropDownButton.Flyout>
+            </DropDownButton>
+            <Button x:Name="CancelButton" Grid.Column="4" Content="{Binding [Cancel], Source={StaticResource Text}}" IsEnabled="False" Click="Cancel_Click" />
         </Grid>
         <Grid Grid.Row="3" ColumnSpacing="16">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="300" /></Grid.ColumnDefinitions>

@@ -17,6 +17,8 @@
     <Compile Include="../../src/PluginAtlas.App/Localization/UiText.cs" Link="Localization/UiText.cs" />
     <Compile Include="../../src/PluginAtlas.App/Features/Settings/PreferencesStore.cs" Link="Features/Settings/PreferencesStore.cs" />
     <EmbeddedResource Include="../../src/PluginAtlas.App/Localization/Strings*.resx" Link="Localization/%(Filename)%(Extension)" />
+    <Compile Include="../../src/PluginAtlas.App/Features/ShelveAaxPlugins/ShelveAaxPlugins.cs" Link="Features/ShelveAaxPlugins/ShelveAaxPlugins.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/ShelveAaxPlugins/ElevatedAaxMove.cs" Link="Features/ShelveAaxPlugins/ElevatedAaxMove.cs" />
     <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/ProductCatalog.cs" Link="Features/AnalyzeFolders/ProductCatalog.cs" />
     <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/InstallationSnapshot.cs" Link="Features/AnalyzeFolders/InstallationSnapshot.cs" />
     <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/ExcelExport.cs" Link="Features/AnalyzeFolders/ExcelExport.cs" />

@@ -9,6 +9,7 @@
 using System.Globalization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using PluginAtlas.Features.ShelveAaxPlugins;
 using PluginAtlas.Localization;
 
 namespace PluginAtlas.Features.AnalyzeFolders;
@@ -42,6 +43,12 @@ public sealed partial class AnalyzeFoldersPage
             {
                 var button = new Button { Content = UiText.Get("Xaml.Inspect"), IsEnabled = !_busy };
                 button.Click += async (_, _) => await InspectAsync(installation);
+                card.Children.Add(button);
+            }
+            if (ShelveAaxPluginsHandler.TargetFor(AaxMoveKind.Shelve, installation.ModulePath) is not null)
+            {
+                var button = new Button { Content = UiText.Get("Xaml.ShelveAax"), IsEnabled = !_busy };
+                button.Click += async (_, _) => await ShelveAsync(installation.ModulePath);
                 card.Children.Add(button);
             }
             if (installation.Format == "AAX" && product.Key.StartsWith("vst3:", StringComparison.OrdinalIgnoreCase))

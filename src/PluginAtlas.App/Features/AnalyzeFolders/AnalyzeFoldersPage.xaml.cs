@@ -207,6 +207,7 @@ public sealed partial class AnalyzeFoldersPage : Page
         AnalyzeFolderButton.IsEnabled = !_busy && FolderChoice.SelectedItem is FolderEntry;
         AnalyzeAllButton.IsEnabled = !_busy && Folders.Count > 0;
         ExportButton.IsEnabled = !_busy && VisibleRows.Count > 0;
+        AaxButton.IsEnabled = !_busy;
 
     }
 
