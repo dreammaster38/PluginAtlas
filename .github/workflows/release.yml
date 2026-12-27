@@ -1,0 +1,56 @@
+name: Release
+
+# Ein Tag wie v1.0.1 erzeugt ein Release. Der manuelle Start baut und testet nur.
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Nativen Scanner bauen
+        run: .\build-native.ps1 -IncludeTests
+
+      - name: Tests
+        run: dotnet run --project tests/PluginAtlas.FeatureChecks -- native/build/Release
+
+      # Liegt die vorige Version daneben, erzeugt vpk zusätzlich ein kleines Delta-Paket. Beim ersten Release gibt es keine.
+      - name: Vorige Version laden
+        if: github.ref_type == 'tag'
+        continue-on-error: true
+        env:
+          VPK_TOKEN: ${{ github.token }}
+        run: |
+          dotnet tool restore
+          dotnet vpk download github --repoUrl https://github.com/dreammaster38/PluginAtlas --outputDir dist/setup
+
+      - name: Setup bauen
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.Substring(1) } else { "0.0.$env:GITHUB_RUN_NUMBER" }
+          .\build-setup.ps1 -Version $version
+
+      - name: Setup als Artefakt ablegen
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: setup
+          path: dist/setup/*-Setup.exe
+          retention-days: 7
+
+      - name: Release veröffentlichen
+        if: github.ref_type == 'tag'
+        env:
+          VPK_TOKEN: ${{ github.token }}
+        run: dotnet vpk upload github --repoUrl https://github.com/dreammaster38/PluginAtlas --outputDir dist/setup --tag $env:GITHUB_REF_NAME --releaseName "Plugin Atlas $env:GITHUB_REF_NAME" --publish

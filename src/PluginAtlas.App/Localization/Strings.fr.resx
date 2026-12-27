@@ -261,6 +261,12 @@
   <data name="Xaml.Dark" xml:space="preserve">
     <value>Sombre</value>
   </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>La version {0} est prête et sera installée à la prochaine ouverture de l’application.</value>
+  </data>
+  <data name="Xaml.UpdateRestart" xml:space="preserve">
+    <value>Redémarrer maintenant</value>
+  </data>
   <data name="LanguageRestart" xml:space="preserve">
     <value>La nouvelle langue sera utilisée à la prochaine ouverture de l’application.</value>
   </data>

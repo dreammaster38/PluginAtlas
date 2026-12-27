@@ -35,8 +35,17 @@
                 <NavigationViewItem x:Name="SettingsItem" Icon="Setting" Content="{StaticResource Xaml.Settings}" />
             </NavigationView.FooterMenuItems>
             <Grid>
-                <Frame x:Name="RootFrame" />
-                <settings:SettingsView x:Name="SettingsPanel" Visibility="Collapsed" />
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <InfoBar x:Name="UpdateBar">
+                    <InfoBar.ActionButton>
+                        <Button Content="{StaticResource Xaml.UpdateRestart}" Click="UpdateRestart_Click" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
+                <Frame x:Name="RootFrame" Grid.Row="1" />
+                <settings:SettingsView x:Name="SettingsPanel" Grid.Row="1" Visibility="Collapsed" />
             </Grid>
         </NavigationView>
     </Grid>

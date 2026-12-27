@@ -261,6 +261,12 @@
   <data name="Xaml.Dark" xml:space="preserve">
     <value>Dunkel</value>
   </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Version {0} steht bereit und wird beim nächsten App-Start installiert.</value>
+  </data>
+  <data name="Xaml.UpdateRestart" xml:space="preserve">
+    <value>Jetzt neu starten</value>
+  </data>
   <data name="LanguageRestart" xml:space="preserve">
     <value>Die neue Sprache wird beim nächsten App-Start verwendet.</value>
   </data>

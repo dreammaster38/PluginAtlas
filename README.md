@@ -28,6 +28,27 @@ Die MSVC-Runtime ist statisch gelinkt.
 Die WinUI-App ist zunächst unpackaged; die Windows-App-SDK-Laufzeit wird lokal
 mitkopiert. NuGet.Config beschränkt die Paketquellen dieser Solution auf nuget.org.
 
+## Setup erstellen
+
+```powershell
+.\build-setup.ps1 -Version 1.0.0
+```
+
+Voraussetzung ist der native Scanner aus `build-native.ps1`. [Velopack](https://velopack.io) erzeugt
+`dist/setup/PluginAtlasApp-win-Setup.exe`. Das Setup installiert ohne Administratorrechte nach `%LocalAppData%\PluginAtlasApp`. Einstellungen unter `%LocalAppData%\PluginAtlas` bleiben bei der Deinstallation erhalten.
+Die installierte App sucht beim Start nach einem neueren GitHub-Release und lädt es im Hintergrund. Eine Leiste bietet den Neustart an, sonst wird die neue Version beim nächsten Start installiert.
+Das Setup ist nicht signiert, SmartScreen kann deshalb beim Start warnen.
+
+### Release auf GitHub
+
+Ein Versions-Tag startet den Workflow [release.yml](.github/workflows/release.yml). Er baut, testet und veröffentlicht
+ein Release mit Setup und portabler ZIP-Datei. Der manuelle Start unter **Actions** legt nur ein Test-Setup als Artefakt ab.
+
+```powershell
+git tag v1.0.1
+git push origin v1.0.1
+```
+
 ## Funktionen
 
 - Mehrere Scan-Ordner hinzufügen, einzeln analysieren oder über „Alle analysieren“ zusammen starten.

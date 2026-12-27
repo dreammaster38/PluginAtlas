@@ -7,3 +7,6 @@
 native/build/
 src/PluginAtlas.App/Native/
 
+
+# Velopack-Setup
+/dist/

@@ -2,6 +2,8 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using PluginAtlas.Features.Settings;
 using PluginAtlas.Features.AnalyzeFolders;
+using PluginAtlas.Features.UpdateApp;
+using PluginAtlas.Localization;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -15,6 +17,8 @@ namespace PluginAtlas;
 /// </summary>
 public sealed partial class MainWindow : Window
 {
+    private readonly AppUpdate _update = new();
+
     internal MainWindow(PreferencesStore settings, Preferences preferences)
     {
         InitializeComponent();
@@ -37,6 +41,20 @@ public sealed partial class MainWindow : Window
         SettingsPanel.ScanFoldersChanged += library.UpdateScanFolders;
         var display = Microsoft.UI.Windowing.DisplayArea.GetFromWindowId(AppWindow.Id, Microsoft.UI.Windowing.DisplayAreaFallback.Primary);
         AppWindow.Resize(new Windows.Graphics.SizeInt32(Math.Min(1600, display.WorkArea.Width - 48), Math.Min(1100, display.WorkArea.Height - 48)));
+        _ = OfferUpdateAsync();
+    }
+
+    private async Task OfferUpdateAsync()
+    {
+        if (await _update.DownloadAsync() is not { } version) return;
+        UpdateBar.Message = UiText.Format("UpdateReady", version);
+        UpdateBar.IsOpen = true;
+    }
+
+    private void UpdateRestart_Click(object sender, RoutedEventArgs e)
+    {
+        _update.InstallAfterExit();
+        Close();
     }
 
     private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
