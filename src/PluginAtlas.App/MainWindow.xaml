@@ -15,6 +15,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:PluginAtlas"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:about="using:PluginAtlas.Features.ShowAbout"
     xmlns:settings="using:PluginAtlas.Features.Settings"
     Title="PluginAtlas"
     mc:Ignorable="d">
@@ -42,6 +43,11 @@
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>
                 <NavigationViewItem x:Name="SettingsItem" Icon="Setting" Content="{Binding [Settings], Source={StaticResource Text}}" />
+                <NavigationViewItem x:Name="AboutItem" Content="{Binding [About], Source={StaticResource Text}}">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE946;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
             </NavigationView.FooterMenuItems>
             <Grid>
                 <Grid.RowDefinitions>
@@ -55,6 +61,7 @@
                 </InfoBar>
                 <Frame x:Name="RootFrame" Grid.Row="1" />
                 <settings:SettingsView x:Name="SettingsPanel" Grid.Row="1" Visibility="Collapsed" />
+                <about:AboutView x:Name="AboutPanel" Grid.Row="1" Visibility="Collapsed" />
             </Grid>
         </NavigationView>
     </Grid>

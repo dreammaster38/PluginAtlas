@@ -87,9 +87,12 @@ public sealed partial class MainWindow : Window
 
     private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
-        var showSettings = ReferenceEquals(args.SelectedItem, SettingsItem);
-        SettingsPanel.Visibility = showSettings ? Visibility.Visible : Visibility.Collapsed;
-        RootFrame.Visibility = showSettings ? Visibility.Collapsed : Visibility.Visible;
+        SettingsPanel.Visibility = VisibleFor(SettingsItem);
+        AboutPanel.Visibility = VisibleFor(AboutItem);
+        RootFrame.Visibility = VisibleFor(LibraryItem);
+
+        Visibility VisibleFor(NavigationViewItem item) =>
+            ReferenceEquals(args.SelectedItem, item) ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void ApplyAppearance(Appearance appearance)

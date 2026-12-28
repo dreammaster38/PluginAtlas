@@ -460,4 +460,22 @@
   <data name="MoveDeclined" xml:space="preserve">
     <value>Administrator rights were not granted.</value>
   </data>
+  <data name="Xaml.About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Xaml.AboutDescription" xml:space="preserve">
+    <value>Plugin Atlas shows which VST3 and AAX plug-ins are installed on your computer and supplies your VST3 instruments and effects to Composer Atlas.</value>
+  </data>
+  <data name="Xaml.ReleaseNotes" xml:space="preserve">
+    <value>Release notes on GitHub</value>
+  </data>
+  <data name="Xaml.ReportProblem" xml:space="preserve">
+    <value>Report a problem</value>
+  </data>
+  <data name="AppVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="DevelopmentVersion" xml:space="preserve">
+    <value>Development version</value>
+  </data>
 </root>

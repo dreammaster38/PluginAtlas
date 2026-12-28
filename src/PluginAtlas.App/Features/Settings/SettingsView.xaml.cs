@@ -24,7 +24,6 @@ public sealed partial class SettingsView : UserControl
     private readonly ObservableCollection<string> _scanFolders = [];
     private Window? _hostWindow;
     private bool _updating;
-    private bool _licenseOpen;
     private bool _findingFolders;
     internal IReadOnlyList<string> ScanFolders => _scanFolders;
     internal event Action<Appearance>? AppearanceChanged;
@@ -181,31 +180,6 @@ public sealed partial class SettingsView : UserControl
         ConfiguredFolders.UpdateLayout();
         var next = index < 0 ? null : FocusManager.FindFirstFocusableElement(ConfiguredFolders.ContainerFromIndex(index)) as Control;
         (next ?? FolderPath).Focus(FocusState.Programmatic);
-    }
-
-    private async void License_Click(object sender, RoutedEventArgs e)
-    {
-        if (_licenseOpen || sender is not HyperlinkButton { Tag: string fileName } button) return;
-        _licenseOpen = true;
-        try
-        {
-            using var reader = new StreamReader(typeof(SettingsView).Assembly.GetManifestResourceStream(fileName)!);
-            var dialog = new ContentDialog
-            {
-                XamlRoot = XamlRoot,
-                RequestedTheme = ActualTheme,
-                Title = button.Content,
-                Content = new ScrollViewer
-                {
-                    Content = new TextBlock { Text = await reader.ReadToEndAsync(), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true }
-                },
-                CloseButtonText = UiText.Get("Close"),
-                DefaultButton = ContentDialogButton.Close
-            };
-            dialog.Resources["ContentDialogMaxWidth"] = 720d;
-            await dialog.ShowAsync();
-        }
-        finally { _licenseOpen = false; }
     }
 
     private bool TrySave(Preferences choice, TextBlock message)

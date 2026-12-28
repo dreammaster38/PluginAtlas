@@ -40,6 +40,16 @@ if (UiText.Get("Xaml.AnalyzeAll") != "Alle analysieren" || languageChanges != 2)
     throw new Exception("The Windows language was not restored");
 Console.WriteLine("PASS: a language change applies immediately");
 
+// A text that is missing in a translation would silently appear in English.
+var resources = new System.Resources.ResourceManager("PluginAtlas.Localization.Strings", typeof(UiText).Assembly);
+HashSet<string> TextKeys(CultureInfo culture) =>
+    [.. resources.GetResourceSet(culture, true, false)!.Cast<System.Collections.DictionaryEntry>().Select(entry => (string)entry.Key)];
+var textKeys = TextKeys(CultureInfo.InvariantCulture);
+foreach (var language in new[] { "de", "es", "fr" })
+    if (!textKeys.SetEquals(TextKeys(CultureInfo.GetCultureInfo(language))))
+        throw new Exception($"The texts for {language} are not complete");
+Console.WriteLine("PASS: all texts are translated");
+
 var settingsPath = Path.Combine(Path.GetTempPath(), $"PluginAtlas-check-{Guid.NewGuid():N}.json");
 var settings = new PreferencesStore(settingsPath);
 try

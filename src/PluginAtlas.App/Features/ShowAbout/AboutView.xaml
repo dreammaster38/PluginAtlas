@@ -1,0 +1,40 @@
+<!--
+  Copyright (c) 2026 Thomas Guenther
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  See the "License" section in README.md for details.
+-->
+<UserControl x:Class="PluginAtlas.Features.ShowAbout.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <TextBlock Text="{Binding [About], Source={StaticResource Text}}" Style="{ThemeResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Image Source="ms-appx:///Assets/PluginAtlas.png" Width="64" Height="64" AutomationProperties.AccessibilityView="Raw" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="Plugin Atlas" Style="{ThemeResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock x:Name="VersionText" IsTextSelectionEnabled="True" />
+                    <TextBlock Text="© 2026 Thomas Guenther" />
+                </StackPanel>
+            </Grid>
+            <TextBlock Text="{Binding [AboutDescription], Source={StaticResource Text}}" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" />
+            <StackPanel>
+                <HyperlinkButton Padding="0,5,0,6" Content="{Binding [ReleaseNotes], Source={StaticResource Text}}" NavigateUri="https://github.com/dreammaster38/PluginAtlas/releases" />
+                <HyperlinkButton Padding="0,5,0,6" Content="{Binding [ReportProblem], Source={StaticResource Text}}" NavigateUri="https://github.com/dreammaster38/PluginAtlas/issues" />
+                <HyperlinkButton Padding="0,5,0,6" Content="{Binding [SourceCode], Source={StaticResource Text}}" NavigateUri="https://github.com/dreammaster38/PluginAtlas" />
+            </StackPanel>
+            <TextBlock Text="{Binding [License], Source={StaticResource Text}}" Style="{ThemeResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
+            <StackPanel>
+                <HyperlinkButton Padding="0,5,0,6" Content="Mozilla Public License 2.0" Tag="LICENSE.txt" Click="License_Click" />
+                <HyperlinkButton Padding="0,5,0,6" Content="{Binding [ThirdPartyLicenses], Source={StaticResource Text}}" Tag="THIRD-PARTY-NOTICES.txt" Click="License_Click" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

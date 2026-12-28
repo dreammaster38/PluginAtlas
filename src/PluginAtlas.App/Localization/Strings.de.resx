@@ -460,4 +460,22 @@
   <data name="MoveDeclined" xml:space="preserve">
     <value>Administratorrechte wurden nicht erteilt.</value>
   </data>
+  <data name="Xaml.About" xml:space="preserve">
+    <value>Über</value>
+  </data>
+  <data name="Xaml.AboutDescription" xml:space="preserve">
+    <value>Plugin Atlas zeigt, welche VST3- und AAX-Plugins auf deinem Computer installiert sind, und stellt deine VST3-Instrumente und -Effekte für Composer Atlas bereit.</value>
+  </data>
+  <data name="Xaml.ReleaseNotes" xml:space="preserve">
+    <value>Versionshinweise auf GitHub</value>
+  </data>
+  <data name="Xaml.ReportProblem" xml:space="preserve">
+    <value>Problem melden</value>
+  </data>
+  <data name="AppVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="DevelopmentVersion" xml:space="preserve">
+    <value>Entwicklungsversion</value>
+  </data>
 </root>

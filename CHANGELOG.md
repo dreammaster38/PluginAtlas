@@ -2,6 +2,10 @@
 
 The app shows the entries of new versions once after an update. It understands `## <version>` headings, paragraphs, `- ` items on a single line and `**bold**` text.
 
+## 1.5.0
+
+- **About page:** Shows the installed version, the copyright and links to the release notes and the source code. The licenses have moved there from the settings.
+
 ## 1.4.0
 
 - **What's new:** After an update, Plugin Atlas now shows once what has changed.

@@ -96,6 +96,8 @@ Close Pro Tools first. Windows asks for administrator rights if the folder is pr
 - Use the app in English, German, French or Spanish, or follow the Windows language.
 - Choose a light or dark appearance, or follow Windows.
 
+The **About** page shows the installed version, the copyright and the licenses, with links to the release notes and the source code.
+
 ![Settings with language, appearance and scan folders](docs/images/settings.png)
 
 ### Keyboard and screen readers
@@ -199,6 +201,7 @@ src/PluginAtlas.App/
     InspectPlugin/            Runs the scanner and reads its results
     ShelveAaxPlugins/         Moves AAX plug-ins out of Pro Tools and back
     Settings/                 Language, appearance and scan folders
+    ShowAbout/                Version, copyright and licenses
     UpdateApp/                Checks for and installs app updates
     ShowWhatsNew/             Shows the release notes once after an update
 native/
