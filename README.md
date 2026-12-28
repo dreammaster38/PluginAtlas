@@ -164,7 +164,7 @@ The tests only use synthetic plug-in modules that are built from this repository
 dotnet run --project tests/PluginAtlas.FeatureChecks -- native/build/Release
 ```
 
-They cover discovery and bundle boundaries, several plug-in classes per module, Unicode metadata and paths, JSON escaping, type detection, invalid modules, a missing scanner, crashes, timeouts and cancellation. They also check that no scanner process is left running after a timeout or cancellation.
+They cover discovery and bundle boundaries, several plug-in classes per module, Unicode metadata and paths, JSON escaping, type detection, invalid modules, a missing scanner, crashes, timeouts and cancellation. They also check that no scanner process is left running after a timeout or cancellation. Further tests cover settings, saved results, the Excel export, shelving AAX plug-ins and the release notes after an update.
 
 ### Build the setup
 
