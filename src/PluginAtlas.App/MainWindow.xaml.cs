@@ -10,6 +10,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using PluginAtlas.Features.Settings;
 using PluginAtlas.Features.AnalyzeFolders;
+using PluginAtlas.Features.ShowWhatsNew;
 using PluginAtlas.Features.UpdateApp;
 using PluginAtlas.Localization;
 
@@ -31,6 +32,8 @@ public sealed partial class MainWindow : Window
     internal MainWindow(PreferencesStore settings, Preferences preferences)
     {
         InitializeComponent();
+        // Comes first, because the features below may create the data folder that tells an update from a new installation.
+        ShowWhatsNewAfterUpdate();
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
@@ -52,6 +55,15 @@ public sealed partial class MainWindow : Window
         AppWindow.Resize(new Windows.Graphics.SizeInt32(Math.Min(1600, display.WorkArea.Width - 48), Math.Min(1100, display.WorkArea.Height - 48)));
         UiText.LanguageChanged += ShowUpdateMessage;
         _ = OfferUpdateAsync();
+    }
+
+    private void ShowWhatsNewAfterUpdate()
+    {
+        if (AppUpdate.InstalledVersion is not { } version) return;
+        var releases = ShowWhatsNewHandler.ForCurrentUser().Handle(version);
+        if (releases.Count == 0) return;
+        // A dialog needs the XamlRoot, which exists only once the content is loaded.
+        ShellRoot.Loaded += async (_, _) => await WhatsNewDialog.ShowAsync(ShellRoot, releases);
     }
 
     private async Task OfferUpdateAsync()

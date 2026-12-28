@@ -24,6 +24,7 @@
     <Content Include="Assets\PluginAtlas.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="Assets\PluginAtlas.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Manifest Include="$(ApplicationManifest)" />
+    <EmbeddedResource Include="../../CHANGELOG.md" Link="CHANGELOG.md" LogicalName="CHANGELOG.md" />
     <EmbeddedResource Include="../../LICENSE" Link="LICENSE.txt" LogicalName="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="../../THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt" LogicalName="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Native\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

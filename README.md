@@ -27,7 +27,7 @@ Plugin Atlas runs on 64-bit Windows (x64), version 10 1809 or later.
 
 The setup does not need administrator rights and installs to `%LocalAppData%\PluginAtlasApp`. It is not code-signed, so Windows SmartScreen may show a warning when you start it.
 
-**Updates:** At startup, the installed app looks for a newer release on GitHub and downloads it in the background. You can then restart right away from the bar at the top. Otherwise, the update is installed the next time you open the app.
+**Updates:** At startup, the installed app looks for a newer release on GitHub and downloads it in the background. You can then restart right away from the bar at the top. Otherwise, the update is installed the next time you open the app. After an update, the app shows once what is new.
 
 **Your data:** Settings, analysis results and confirmed product matches are stored in `%LocalAppData%\PluginAtlas`. They are kept when you uninstall the app.
 
@@ -176,6 +176,8 @@ This needs the native scanner from `build-native.ps1`. [Velopack](https://velopa
 
 ### Publish a release
 
+First, describe the new version in [CHANGELOG.md](CHANGELOG.md) under a heading like `## 1.0.1`. The app shows this text after the update. Without an entry for the version, no dialog appears.
+
 A version tag starts the [release workflow](.github/workflows/release.yml). It builds and tests the app, then publishes a release with the setup and a portable ZIP file. Starting the workflow manually under **Actions** only stores a test setup as an artifact.
 
 ```powershell
@@ -198,6 +200,7 @@ src/PluginAtlas.App/
     ShelveAaxPlugins/         Moves AAX plug-ins out of Pro Tools and back
     Settings/                 Language, appearance and scan folders
     UpdateApp/                Checks for and installs app updates
+    ShowWhatsNew/             Shows the release notes once after an update
 native/
   Features/InspectPlugin/     Reads the VST3 factory in a separate process
   tests/                      Synthetic VST3 test modules

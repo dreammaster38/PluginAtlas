@@ -15,6 +15,8 @@
     <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/InstrumentInventory.cs" Link="Features/AnalyzeFolders/InstrumentInventory.cs" />
     <Compile Include="../../src/PluginAtlas.App/Features/AnalyzeFolders/PluginTableRow.cs" Link="Features/AnalyzeFolders/PluginTableRow.cs" />
     <Compile Include="../../src/PluginAtlas.App/Localization/UiText.cs" Link="Localization/UiText.cs" />
+    <Compile Include="../../src/PluginAtlas.App/Features/ShowWhatsNew/ShowWhatsNew.cs" Link="Features/ShowWhatsNew/ShowWhatsNew.cs" />
+    <EmbeddedResource Include="../../CHANGELOG.md" Link="CHANGELOG.md" LogicalName="CHANGELOG.md" />
     <Compile Include="../../src/PluginAtlas.App/Features/Settings/PreferencesStore.cs" Link="Features/Settings/PreferencesStore.cs" />
     <EmbeddedResource Include="../../src/PluginAtlas.App/Localization/Strings*.resx" Link="Localization/%(Filename)%(Extension)" />
     <Compile Include="../../src/PluginAtlas.App/Features/ShelveAaxPlugins/ShelveAaxPlugins.cs" Link="Features/ShelveAaxPlugins/ShelveAaxPlugins.cs" />

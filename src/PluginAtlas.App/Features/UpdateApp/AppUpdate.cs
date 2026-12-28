@@ -8,6 +8,7 @@
 
 using System.Diagnostics;
 using Velopack;
+using Velopack.Locators;
 using Velopack.Sources;
 
 namespace PluginAtlas.Features.UpdateApp;
@@ -20,6 +21,11 @@ internal sealed class AppUpdate
 {
     private UpdateManager? manager;
     private UpdateInfo? update;
+
+    /// <summary>The installed version, or null for builds started from the source folder.</summary>
+    public static Version? InstalledVersion => VelopackLocator.Current.CurrentlyInstalledVersion is { } version
+        ? new(version.Major, version.Minor, version.Patch)
+        : null;
 
     /// <summary>Downloads a newer version and returns its number, or null if there is none.</summary>
     public async Task<string?> DownloadAsync()

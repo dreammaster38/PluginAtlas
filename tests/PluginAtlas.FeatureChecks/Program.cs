@@ -12,6 +12,7 @@ using PluginAtlas.Localization;
 using System.Diagnostics;
 using PluginAtlas.Features.InspectPlugin;
 using PluginAtlas.Features.ScanLibrary;
+using PluginAtlas.Features.ShowWhatsNew;
 
 foreach (var (culture, title, action) in new[]
 {
@@ -78,6 +79,33 @@ try
     Console.WriteLine("PASS: standard folders on every drive");
 }
 finally { drives.Delete(recursive: true); }
+
+var updates = Directory.CreateTempSubdirectory("PluginAtlasUpdates");
+try
+{
+    const string changelog = "# Changelog\r\n\r\nIntro\r\n\r\n## 1.10.0\r\n\r\n- **Ten:** text\r\n\r\n## 1.9.0\r\n\r\nNine\r\n\r\n## 1.8.0\r\n\r\nEight\r\n";
+    void Expect(string folder, string current, string expected, string name)
+    {
+        var notes = new ShowWhatsNewHandler(folder, changelog).Handle(Version.Parse(current));
+        if (string.Join(";", notes.Select(release => release.Version)) != expected) throw new Exception("FAIL: " + name);
+        Console.WriteLine("PASS: " + name);
+    }
+    var fresh = Path.Combine(updates.FullName, "New");
+    Expect(fresh, "1.8.0", "", "no release notes after a new installation");
+    Expect(fresh, "1.10.0", "1.10.0;1.9.0", "release notes of all skipped versions after an update");
+    Expect(fresh, "1.10.0", "", "release notes appear only once");
+    Expect(fresh, "1.9.0", "", "no release notes for an older version");
+    Expect(fresh, "1.11.0", "1.10.0", "a version without an entry is skipped");
+    var existing = Directory.CreateDirectory(Path.Combine(updates.FullName, "Existing")).FullName;
+    Expect(existing, "1.10.0", "1.10.0", "current release notes after an update from a version without a marker");
+    if (!ShowWhatsNewHandler.Parse(changelog)[0].Lines.SequenceEqual(["- **Ten:** text"]))
+        throw new Exception("Unexpected release notes");
+    using var reader = new StreamReader(typeof(ShowWhatsNewHandler).Assembly.GetManifestResourceStream("CHANGELOG.md")!);
+    if (ShowWhatsNewHandler.Parse(reader.ReadToEnd()) is not { Count: > 0 } releases || releases.Any(release => release.Lines.Count == 0))
+        throw new Exception("CHANGELOG.md has a version without text");
+    Console.WriteLine("PASS: CHANGELOG.md is readable");
+}
+finally { updates.Delete(recursive: true); }
 
 if (args.Length != 1) throw new ArgumentException("Supply the native Release build directory.");
 var native = Path.GetFullPath(args[0]);
